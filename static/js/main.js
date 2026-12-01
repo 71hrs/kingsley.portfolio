@@ -539,6 +539,7 @@
         return;
       }
       if (target.origin !== window.location.origin || target.href === window.location.href) return;
+      if (target.pathname === window.location.pathname && target.search === window.location.search) return;
 
       event.preventDefault();
       if (pendingNavigationTimer) window.clearTimeout(pendingNavigationTimer);

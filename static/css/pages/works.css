@@ -22,6 +22,7 @@ html[data-page-entry="pending"] .works-main[data-page-entry] {
 .works-featured {
   position: relative;
   padding: 3rem 0;
+  scroll-margin-top: var(--section-scroll-margin);
 }
 
 .works-featured-title {
