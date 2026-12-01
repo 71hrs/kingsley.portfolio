@@ -230,6 +230,36 @@
     document.body.prepend(header);
   }
 
+  function setupPrimaryNavigation() {
+    var nav = document.querySelector(".rail-primary-nav");
+    if (!nav) return;
+
+    var pathname = window.location.pathname;
+    var page = pageKeyFromUrl(window.location.href);
+    var activePage = page;
+    var isProjectPage = /\/work\/[^/]+\.html$/.test(pathname);
+
+    if (isProjectPage) {
+      if (/\/work\/valentino-beauty\.html$/.test(pathname)) activePage = "digital-design";
+      else if (/\/work\/(?:organisms-utopia|the-underground-palace|wave)\.html$/.test(pathname)) activePage = "art-practice";
+      else activePage = "works";
+    }
+
+    var prefix = isProjectPage ? "../" : "";
+    var items = [
+      { key: "index", label: "Overview", href: prefix + "index.html" },
+      { key: "works", label: "Product Design", href: prefix + "works.html#featured" },
+      { key: "digital-design", label: "Digital Design", href: prefix + "digital-design.html#all-works" },
+      { key: "art-practice", label: "Art Practice", href: prefix + "art-practice.html#all-works" },
+      { key: "about", label: "About", href: prefix + "about.html" }
+    ];
+
+    nav.innerHTML = items.map(function (item) {
+      var current = item.key === activePage ? ' aria-current="page"' : "";
+      return '<li><a class="rail-project-link" href="' + item.href + '"' + current + '><span class="rail-project-name">' + item.label + '</span><span class="rail-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span></a></li>';
+    }).join("");
+  }
+
   function setupRailFooter() {
     var railBottom = document.querySelector(".rail-bottom");
     if (!railBottom) return;
@@ -876,6 +906,7 @@
     setupSharedTabTitle();
     setupClickRays();
     setupRailFooter();
+    setupPrimaryNavigation();
     setupMobileNavigation();
     setupPlaceholders();
     setupLocalSectionNav();
