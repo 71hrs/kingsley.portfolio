@@ -47,7 +47,8 @@
     if (pathname === "/" || /\/index(?:\.html)?$/.test(pathname)) return "index";
     if (/\/works(?:\.html)?$/.test(pathname)) return "works";
     if (/\/digital-design(?:\.html)?$/.test(pathname)) return "digital-design";
-    if (/\/experimental-design(?:\.html)?$/.test(pathname)) return "experimental-design";
+    if (/\/art-practice(?:\.html)?$/.test(pathname)) return "art-practice";
+    if (/\/experimental-design(?:\.html)?$/.test(pathname)) return "art-practice";
     if (/\/about(?:\.html)?$/.test(pathname)) return "about";
     if (/\/work\/[^/]+\.html$/.test(pathname)) return "project";
     return null;
