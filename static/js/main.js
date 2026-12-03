@@ -573,12 +573,13 @@
       }
     }
 
-    function selectLink(link, animate) {
+    function selectLink(link, animate, updateSecondarySelection) {
       if (!link) return;
       var isSecondary = link.getAttribute("data-primary-nav-level") === "secondary";
       var visualLink = isSecondary ? nav.querySelector(".rail-group-link") : link;
+      var shouldUpdateSecondarySelection = updateSecondarySelection !== false;
       links.forEach(function (item) {
-        if (item === visualLink || (isSecondary && item === link)) item.setAttribute("aria-current", "page");
+        if (item === visualLink || (isSecondary && shouldUpdateSecondarySelection && item === link)) item.setAttribute("aria-current", "page");
         else item.removeAttribute("aria-current");
       });
       selectedLink = visualLink;
@@ -610,7 +611,10 @@
 
       event.preventDefault();
       if (pendingNavigationTimer) window.clearTimeout(pendingNavigationTimer);
-      selectLink(link, true);
+      // Keep the source page's primary indicator moving, but let the
+      // destination page be the only place where the secondary underline
+      // is drawn. This prevents a source+destination double animation.
+      selectLink(link, true, false);
 
       try {
         window.sessionStorage.setItem("portfolio-rail-source-animated", "1");
