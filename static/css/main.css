@@ -600,6 +600,10 @@ html[data-page-entry="ready"] [data-page-entry] {
   display: none;
 }
 
+.rail-subnav-link .rail-project-name {
+  display: inline-block;
+}
+
 .rail-subnav-link[aria-current="page"] .rail-project-name {
   position: relative;
 }
@@ -607,12 +611,21 @@ html[data-page-entry="ready"] [data-page-entry] {
 .rail-subnav-link[aria-current="page"] .rail-project-name::after {
   position: absolute;
   right: 0;
-  bottom: -0.25rem;
+  bottom: -0.5rem;
   left: 0;
-  height: 0.4rem;
+  height: 0.45rem;
   content: "";
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 6'%3E%3Cpath d='M1 3 C5 0 9 6 13 3 S21 0 25 3 S33 6 37 3 S43 0 47 3' fill='none' stroke='%23007aff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 6'%3E%3Cpath d='M1 4 C4 1 7 1 10 4 S15 6 18 3 S23 0 26 3 S32 6 35 3 S41 1 47 4' fill='none' stroke='%23007aff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
   transform: rotate(-1deg);
+  transform-origin: left center;
+  animation: rail-subnav-underline-draw 0.95s cubic-bezier(0.22, 0.9, 0.25, 1) forwards;
+  will-change: clip-path;
+}
+
+@keyframes rail-subnav-underline-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
 }
 
 .rail-footer-divider {
