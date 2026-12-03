@@ -47,11 +47,27 @@
     if (pathname === "/" || /\/index(?:\.html)?$/.test(pathname)) return "index";
     if (/\/works(?:\.html)?$/.test(pathname)) return "works";
     if (/\/digital-design(?:\.html)?$/.test(pathname)) return "digital-design";
+    if (/\/industrial-design(?:\.html)?$/.test(pathname)) return "industrial-design";
     if (/\/art-practice(?:\.html)?$/.test(pathname)) return "art-practice";
     if (/\/experimental-design(?:\.html)?$/.test(pathname)) return "art-practice";
     if (/\/about(?:\.html)?$/.test(pathname)) return "about";
     if (/\/work\/[^/]+\.html$/.test(pathname)) return "project";
     return null;
+  }
+
+  function primaryNavKeyFromUrl(url) {
+    var target = new URL(url, window.location.href);
+    var page = pageKeyFromUrl(target.href);
+    var pathname = target.pathname;
+
+    if (page === "works") return "product-design";
+    if (page === "project") {
+      if (/\/work\/valentino-beauty\.html$/.test(pathname)) return "digital-design";
+      if (/\/work\/(?:chem-guard|glamhub)\.html$/.test(pathname)) return "industrial-design";
+      if (/\/work\/(?:organisms-utopia|the-underground-palace|wave)\.html$/.test(pathname)) return "art-practice";
+      return "product-design";
+    }
+    return page;
   }
 
   var initialNavigationEntry = window.performance && window.performance.getEntriesByType
@@ -194,6 +210,7 @@
       if (link.getAttribute("data-primary-nav-level") === "secondary") {
         item.classList.add("mobile-site-menu-link--secondary");
       }
+      item.setAttribute("data-primary-nav-key", link.getAttribute("data-primary-nav-key"));
       item.href = link.getAttribute("href");
       item.textContent = link.querySelector(".rail-project-name").textContent.trim();
       if (link.getAttribute("aria-current") === "page") item.setAttribute("aria-current", "page");
@@ -239,39 +256,34 @@
     if (!nav) return;
 
     var pathname = window.location.pathname;
-    var page = pageKeyFromUrl(window.location.href);
-    var activePage = page;
+    var activePage = primaryNavKeyFromUrl(window.location.href);
     var isProjectPage = /\/work\/[^/]+\.html$/.test(pathname);
 
-    if (isProjectPage) {
-      if (/\/work\/valentino-beauty\.html$/.test(pathname)) activePage = "digital-design";
-      else if (/\/work\/(?:organisms-utopia|the-underground-palace|wave)\.html$/.test(pathname)) activePage = "art-practice";
-      else activePage = "works";
-    }
-
     var prefix = isProjectPage ? "../" : "";
+    var worksFamily = ["product-design", "digital-design", "industrial-design", "art-practice"].indexOf(activePage) !== -1;
     function arrowMarkup() {
       return '<span class="rail-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>';
     }
 
-    function linkMarkup(item, level, extraClass) {
-      var current = item.key === activePage ? ' aria-current="page"' : "";
+    function linkMarkup(item, level, extraClass, forceCurrent) {
+      var current = forceCurrent || item.key === activePage ? ' aria-current="page"' : "";
       var levelAttribute = level ? ' data-primary-nav-level="' + level + '"' : "";
-      return '<a class="rail-project-link ' + (extraClass || "") + '" data-primary-nav-link' + levelAttribute + ' href="' + item.href + '"' + current + '><span class="rail-project-name">' + item.label + '</span>' + arrowMarkup() + '</a>';
+      return '<a class="rail-project-link ' + (extraClass || "") + '" data-primary-nav-link data-primary-nav-key="' + item.key + '"' + levelAttribute + ' href="' + item.href + '"' + current + '><span class="rail-project-name">' + item.label + '</span>' + arrowMarkup() + '</a>';
     }
 
     var overview = { key: "index", label: "Overview", href: prefix + "index.html" };
     var works = { key: "works", label: "Works", href: prefix + "works.html" };
     var categories = [
-      { key: "works", label: "Product Design", href: prefix + "works.html#featured" },
+      { key: "product-design", label: "Product Design", href: prefix + "works.html#featured" },
       { key: "digital-design", label: "Digital Design", href: prefix + "digital-design.html#all-works" },
+      { key: "industrial-design", label: "Industrial Design", href: prefix + "industrial-design.html#all-works" },
       { key: "art-practice", label: "Art Practice", href: prefix + "art-practice.html#all-works" }
     ];
     var about = { key: "about", label: "About", href: prefix + "about.html" };
 
     nav.innerHTML = '<li>' + linkMarkup(overview, "primary") + '</li>'
       + '<li class="rail-nav-group">'
-      + '<div class="rail-nav-group-row">' + linkMarkup(works, "primary", "rail-group-link")
+      + '<div class="rail-nav-group-row">' + linkMarkup(works, "primary", "rail-group-link", worksFamily)
       + '</div>'
       + '<ul class="rail-subnav" id="rail-works-subnav">'
       + categories.map(function (item) { return '<li>' + linkMarkup(item, "secondary", "rail-subnav-link") + '</li>'; }).join("")
@@ -540,6 +552,8 @@
     }
 
     var selectedLink = links.find(function (link) {
+      return link.classList.contains("rail-group-link") && link.getAttribute("aria-current") === "page";
+    }) || links.find(function (link) {
       return link.getAttribute("aria-current") === "page";
     }) || links[0];
     var pendingNavigationTimer = 0;
@@ -560,22 +574,23 @@
     }
 
     function selectLink(link, animate) {
-      if (!link || link === selectedLink) return;
-      selectedLink = link;
+      if (!link) return;
+      var isSecondary = link.getAttribute("data-primary-nav-level") === "secondary";
+      var visualLink = isSecondary ? nav.querySelector(".rail-group-link") : link;
       links.forEach(function (item) {
-        if (item === link) item.setAttribute("aria-current", "page");
+        if (item === visualLink || (isSecondary && item === link)) item.setAttribute("aria-current", "page");
         else item.removeAttribute("aria-current");
       });
+      selectedLink = visualLink;
       positionIndicator(selectedLink, animate !== false);
     }
 
     function syncForUrl(url) {
-      var page = pageKeyFromUrl(url);
-      if (page === "project") page = "works";
-      var link = links.find(function (item) { return pageKeyFromUrl(item.href) === page; });
+      var page = primaryNavKeyFromUrl(url);
+      var link = links.find(function (item) { return item.getAttribute("data-primary-nav-key") === page; });
       if (link) selectLink(link, true);
       document.querySelectorAll(".mobile-site-menu a").forEach(function (item) {
-        item.toggleAttribute("aria-current", pageKeyFromUrl(item.href) === page);
+        item.toggleAttribute("aria-current", item.getAttribute("data-primary-nav-key") === page);
       });
     }
 
@@ -633,14 +648,13 @@
       sourceAnimationCompleted = false;
     }
 
-    var currentPage = pageKeyFromUrl(window.location.href);
-    if (currentPage === "project") currentPage = "works";
+    var currentPage = primaryNavKeyFromUrl(window.location.href);
     var transitionParts = railTransition ? railTransition.split(">") : [];
     var originPage = transitionParts[0];
     var transitionTarget = transitionParts[1];
     var originLink = originPage && transitionTarget === currentPage
       ? links.find(function (link) {
-        var page = pageKeyFromUrl(link.href);
+        var page = link.getAttribute("data-primary-nav-key");
         return page === originPage;
       })
       : null;
@@ -749,6 +763,8 @@
 
       var originPage = pageKeyFromUrl(window.location.href);
       var targetPage = pageKeyFromUrl(target.href);
+      var originNavPage = primaryNavKeyFromUrl(window.location.href);
+      var targetNavPage = primaryNavKeyFromUrl(target.href);
       if (originPage === "project" && targetPage === "works") {
         // Works is the semantic return destination for every project page.
         // Preserve the gallery's saved position instead of treating it as a
@@ -767,8 +783,8 @@
         window.sessionStorage.removeItem(scrollMemoryPrefix + getUrlKey(target.href));
         if (originPage === "project") originPage = "works";
         if (targetPage === "project") targetPage = "works";
-        if (originPage && targetPage && originPage !== targetPage) {
-          window.sessionStorage.setItem("portfolio-rail-transition", originPage + ">" + targetPage);
+        if (originNavPage && targetNavPage && originNavPage !== targetNavPage) {
+          window.sessionStorage.setItem("portfolio-rail-transition", originNavPage + ">" + targetNavPage);
         }
       } catch (error) {
         // Native navigation still proceeds when storage is unavailable.
