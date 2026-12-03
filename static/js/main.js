@@ -178,7 +178,7 @@
 
   function setupMobileNavigation() {
     var rail = document.querySelector(".portfolio-rail");
-    var railLinks = rail ? Array.prototype.slice.call(rail.querySelectorAll(".rail-project-link")) : [];
+    var railLinks = rail ? Array.prototype.slice.call(rail.querySelectorAll("[data-primary-nav-link]")) : [];
     var brand = rail ? rail.querySelector(".rail-brand") : null;
     if (!rail || !railLinks.length || !brand || document.querySelector(".mobile-site-header")) return;
 
@@ -190,6 +190,10 @@
 
     railLinks.forEach(function (link) {
       var item = document.createElement("a");
+      item.className = "mobile-site-menu-link";
+      if (link.getAttribute("data-primary-nav-level") === "secondary") {
+        item.classList.add("mobile-site-menu-link--secondary");
+      }
       item.href = link.getAttribute("href");
       item.textContent = link.querySelector(".rail-project-name").textContent.trim();
       if (link.getAttribute("aria-current") === "page") item.setAttribute("aria-current", "page");
@@ -246,18 +250,33 @@
     }
 
     var prefix = isProjectPage ? "../" : "";
-    var items = [
-      { key: "index", label: "Overview", href: prefix + "index.html" },
+    function arrowMarkup() {
+      return '<span class="rail-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>';
+    }
+
+    function linkMarkup(item, level, extraClass) {
+      var current = item.key === activePage ? ' aria-current="page"' : "";
+      var levelAttribute = level ? ' data-primary-nav-level="' + level + '"' : "";
+      return '<a class="rail-project-link ' + (extraClass || "") + '" data-primary-nav-link' + levelAttribute + ' href="' + item.href + '"' + current + '><span class="rail-project-name">' + item.label + '</span>' + arrowMarkup() + '</a>';
+    }
+
+    var overview = { key: "index", label: "Overview", href: prefix + "index.html" };
+    var works = { key: "works", label: "Works", href: prefix + "works.html" };
+    var categories = [
       { key: "works", label: "Product Design", href: prefix + "works.html#featured" },
       { key: "digital-design", label: "Digital Design", href: prefix + "digital-design.html#all-works" },
-      { key: "art-practice", label: "Art Practice", href: prefix + "art-practice.html#all-works" },
-      { key: "about", label: "About", href: prefix + "about.html" }
+      { key: "art-practice", label: "Art Practice", href: prefix + "art-practice.html#all-works" }
     ];
+    var about = { key: "about", label: "About", href: prefix + "about.html" };
 
-    nav.innerHTML = items.map(function (item) {
-      var current = item.key === activePage ? ' aria-current="page"' : "";
-      return '<li><a class="rail-project-link" href="' + item.href + '"' + current + '><span class="rail-project-name">' + item.label + '</span><span class="rail-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span></a></li>';
-    }).join("");
+    nav.innerHTML = '<li>' + linkMarkup(overview, "primary") + '</li>'
+      + '<li class="rail-nav-group">'
+      + '<div class="rail-nav-group-row">' + linkMarkup(works, "primary", "rail-group-link")
+      + '</div>'
+      + '<ul class="rail-subnav" id="rail-works-subnav">'
+      + categories.map(function (item) { return '<li>' + linkMarkup(item, "secondary", "rail-subnav-link") + '</li>'; }).join("")
+      + '</ul></li>'
+      + '<li>' + linkMarkup(about, "primary") + '</li>';
   }
 
   function setupRailFooter() {
@@ -509,7 +528,7 @@
 
   function setupRailSelection() {
     var nav = document.querySelector(".rail-primary-nav");
-    var links = nav ? Array.prototype.slice.call(nav.querySelectorAll(".rail-project-link")) : [];
+    var links = nav ? Array.prototype.slice.call(nav.querySelectorAll("[data-primary-nav-link]")) : [];
     if (!nav || !links.length) return;
 
     var indicator = nav.querySelector(".rail-project-indicator");
