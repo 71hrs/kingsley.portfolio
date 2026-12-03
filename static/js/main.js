@@ -146,7 +146,7 @@
       rayAngles.forEach(function (angle) {
         var path = document.createElementNS(svgNamespace, "path");
         path.setAttribute("d", createWavyPath(angle));
-        path.setAttribute("stroke", "#e35342");
+        path.setAttribute("stroke", "#FF6B4A");
         path.setAttribute("stroke-linecap", "round");
         path.setAttribute("fill", "none");
         path.classList.add("portfolio-click-ray");
