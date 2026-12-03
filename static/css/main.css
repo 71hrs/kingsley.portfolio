@@ -602,7 +602,10 @@ html[data-page-entry="ready"] [data-page-entry] {
 
 .rail-subnav-link .rail-project-name {
   display: inline-block;
+  overflow: visible;
 }
+
+.rail-subnav-link { overflow: visible; }
 
 .rail-subnav-link[aria-current="page"] .rail-project-name {
   position: relative;
@@ -611,11 +614,11 @@ html[data-page-entry="ready"] [data-page-entry] {
 .rail-subnav-link[aria-current="page"] .rail-project-name::after {
   position: absolute;
   right: 0;
-  bottom: -0.5rem;
+  bottom: -0.62rem;
   left: 0;
-  height: 0.45rem;
+  height: 0.7rem;
   content: "";
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 6'%3E%3Cpath d='M1 4 C4 1 7 1 10 4 S15 6 18 3 S23 0 26 3 S32 6 35 3 S41 1 47 4' fill='none' stroke='%23007aff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 8'%3E%3Cpath d='M1 4 C4 2.8 7 2.8 10 4 S16 5.2 21 4 S27 2.8 32 4 S38 5.2 43 4 S46 3.1 47 4' fill='none' stroke='%23007aff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   clip-path: inset(0 100% 0 0);
   transform: rotate(-1deg);
   transform-origin: left center;
