@@ -611,6 +611,7 @@
 
       event.preventDefault();
       if (pendingNavigationTimer) window.clearTimeout(pendingNavigationTimer);
+      var previousSelectedLink = selectedLink;
       // Keep the source page's primary indicator moving, but let the
       // destination page be the only place where the secondary underline
       // is drawn. This prevents a source+destination double animation.
@@ -622,7 +623,8 @@
         // The destination page keeps its existing fallback animation.
       }
 
-      var delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      var indicatorNeedsToMove = previousSelectedLink !== selectedLink;
+      var delay = !indicatorNeedsToMove || window.matchMedia("(prefers-reduced-motion: reduce)").matches
         ? 0
         : Math.max(parseFloat(getComputedStyle(indicator).transitionDuration) * 1000 || 320, CLICK_EFFECT_NAVIGATION_DELAY);
       pendingNavigationTimer = window.setTimeout(function () {
