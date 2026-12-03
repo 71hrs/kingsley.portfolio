@@ -618,12 +618,40 @@ html[data-page-entry="ready"] [data-page-entry] {
   left: 0;
   height: 0.7rem;
   content: "";
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 8'%3E%3Cpath d='M0 4 C4 2.8 8 2.8 12 4 S19 5.2 24 4 S31 2.8 36 4 S43 5.2 48 4' fill='none' stroke='%23007aff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  width: calc(100% + 0.12rem);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
   clip-path: inset(0 100% 0 0);
   transform: rotate(-1deg);
   transform-origin: left center;
   animation: rail-subnav-underline-draw 0.95s cubic-bezier(0.22, 0.9, 0.25, 1) forwards;
   will-change: clip-path;
+}
+
+/* Each label gets its own drawn line so the endpoints follow its own wordmark. */
+.rail-subnav-link[data-primary-nav-key="product-design"] .rail-project-name::after {
+  left: -0.06rem;
+  right: auto;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 120 8'%3E%3Cpath d='M0 4 C10 2.9 20 2.9 30 4 S50 5.1 60 4 S80 2.9 90 4 S110 5.1 120 4' fill='none' stroke='%23007aff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.rail-subnav-link[data-primary-nav-key="digital-design"] .rail-project-name::after {
+  left: -0.06rem;
+  right: auto;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 112 8'%3E%3Cpath d='M0 4 C9 2.9 18 2.9 28 4 S47 5.1 56 4 S75 2.9 84 4 S103 5.1 112 4' fill='none' stroke='%23007aff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.rail-subnav-link[data-primary-nav-key="industrial-design"] .rail-project-name::after {
+  left: -0.06rem;
+  right: auto;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 128 8'%3E%3Cpath d='M0 4 C11 2.9 21 2.9 32 4 S53 5.1 64 4 S85 2.9 96 4 S117 5.1 128 4' fill='none' stroke='%23007aff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.rail-subnav-link[data-primary-nav-key="art-practice"] .rail-project-name::after {
+  left: -0.06rem;
+  right: auto;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 96 8'%3E%3Cpath d='M0 4 C12 2.9 24 2.9 36 4 S60 5.1 72 4 S84 3.1 96 4' fill='none' stroke='%23007aff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 @keyframes rail-subnav-underline-draw {
