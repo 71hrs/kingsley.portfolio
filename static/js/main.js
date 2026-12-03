@@ -105,7 +105,9 @@
     // This follows the downloaded Jackie Zhang / Framer Click Effects source:
     // wavy mode, 85px effect size, 3px stroke, 0.7s draw-and-fade timing.
     var duration = 0.7;
-    var effectSize = 85;
+    var navigationRayStorageKey = "portfolio-click-ray-navigation";
+    var navigationRayMaxAge = 2500;
+    var effectSize = 42.5;
     var strokeWidth = 3;
     var rayAngles = [45, 90, 135, 180];
     var svgNamespace = "http://www.w3.org/2000/svg";
@@ -128,14 +130,14 @@
       return "M " + innerX + " " + innerY + " Q " + controlX + " " + controlY + " " + midpointX + " " + midpointY + " T " + outerX + " " + outerY;
     }
 
-    function handleClick(event) {
-      if ((event.button != null && event.button !== 0) || !Number.isFinite(event.clientX) || !Number.isFinite(event.clientY)) return;
+    function showAt(clientX, clientY) {
+      if (!Number.isFinite(clientX) || !Number.isFinite(clientY)) return;
 
       var host = document.createElement("div");
       host.className = "portfolio-click-rays-host";
       host.setAttribute("aria-hidden", "true");
-      host.style.left = event.clientX + "px";
-      host.style.top = event.clientY + "px";
+      host.style.left = clientX + "px";
+      host.style.top = clientY + "px";
 
       var svg = document.createElementNS(svgNamespace, "svg");
       svg.classList.add("portfolio-click-rays");
@@ -162,8 +164,55 @@
       window.setTimeout(function () { host.remove(); }, duration * 1000);
     }
 
+    function handleClick(event) {
+      if ((event.button != null && event.button !== 0) || !Number.isFinite(event.clientX) || !Number.isFinite(event.clientY)) return;
+      showAt(event.clientX, event.clientY);
+    }
+
+    function rememberNavigationRay(event) {
+      if (!event || !Number.isFinite(event.clientX) || !Number.isFinite(event.clientY)) return;
+      try {
+        window.sessionStorage.setItem(navigationRayStorageKey, JSON.stringify({
+          x: event.clientX,
+          y: event.clientY,
+          time: Date.now()
+        }));
+      } catch (error) {
+        // The source-page animation remains the fallback when storage is unavailable.
+      }
+    }
+
+    function replayNavigationRay() {
+      var storedRay = null;
+      try {
+        storedRay = JSON.parse(window.sessionStorage.getItem(navigationRayStorageKey) || "null");
+        window.sessionStorage.removeItem(navigationRayStorageKey);
+      } catch (error) {
+        storedRay = null;
+      }
+      if (!storedRay || !Number.isFinite(storedRay.x) || !Number.isFinite(storedRay.y)) return;
+      if (!Number.isFinite(storedRay.time) || Date.now() - storedRay.time > navigationRayMaxAge) return;
+      showAt(storedRay.x, storedRay.y);
+    }
+
     var pendingCardNavigation = 0;
+    function handleCaptureClick(event) {
+      var clickedLink = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+      var isModifiedClick = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+      var shouldDeferToDestinationReplay = clickedLink
+        && !isModifiedClick
+        && (clickedLink.classList.contains("mobile-site-menu-link--secondary")
+          || clickedLink.closest(".mobile-site-menu")
+          || clickedLink.classList.contains("rail-brand"));
+
+      // Run the click feedback in the capture phase. This is deliberately
+      // before rail navigation handlers, so the visual response starts on
+      // the click itself instead of waiting for a destination-page replay.
+      if (!shouldDeferToDestinationReplay) handleClick(event);
+    }
+
     function handleDocumentClick(event) {
+      var navigationLink = event.target && event.target.closest ? event.target.closest("a[href]") : null;
       var link = event.target && event.target.closest ? event.target.closest("a.works-card[href]") : null;
       var isModifiedClick = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
       var isCardNavigation = link
@@ -176,7 +225,6 @@
         var target = new URL(link.href, window.location.href);
         if (target.origin === window.location.origin && target.href !== window.location.href && target.hash === "") {
           event.preventDefault();
-          handleClick(event);
           if (pendingCardNavigation) window.clearTimeout(pendingCardNavigation);
           pendingCardNavigation = window.setTimeout(function () {
             pendingCardNavigation = 0;
@@ -186,10 +234,34 @@
         }
       }
 
-      handleClick(event);
+      var navigationTarget = null;
+      var isFullPageNavigation = false;
+      if (navigationLink && !isModifiedClick && navigationLink.target !== "_blank" && !navigationLink.hasAttribute("download")) {
+        try {
+          navigationTarget = new URL(navigationLink.href, window.location.href);
+        } catch (error) {
+          navigationTarget = null;
+        }
+        isFullPageNavigation = navigationTarget
+          && navigationTarget.origin === window.location.origin
+          && (navigationTarget.pathname !== window.location.pathname
+            || navigationTarget.search !== window.location.search);
+      }
+
+      var isDesktopRailNavigation = navigationLink && navigationLink.closest(".rail-primary-nav");
+      var shouldReplayNavigationRay = isFullPageNavigation && (
+        !isDesktopRailNavigation
+        && (navigationLink.getAttribute("data-primary-nav-level") === "secondary"
+        || navigationLink.classList.contains("mobile-site-menu-link--secondary")
+        || navigationLink.closest(".mobile-site-menu")
+        || navigationLink.classList.contains("rail-brand"))
+      );
+      if (shouldReplayNavigationRay) rememberNavigationRay(event);
     }
 
+    document.addEventListener("click", handleCaptureClick, true);
     document.addEventListener("click", handleDocumentClick);
+    replayNavigationRay();
   }
 
   function setupMobileNavigation() {
@@ -274,7 +346,11 @@
     var overview = { key: "index", label: "Overview", href: prefix + "index.html" };
     var works = { key: "works", label: "Works", href: prefix + "works.html" };
     var categories = [
-      { key: "product-design", label: "Product Design", href: prefix + "works.html#featured" },
+      // Product Design opens at the page top. Keeping #featured on this
+      // cross-page link lets the browser perform a native fragment jump
+      // before our fresh-navigation reset, which creates a visible second
+      // vertical adjustment. The local section nav still owns #featured.
+      { key: "product-design", label: "Product Design", href: prefix + "works.html" },
       { key: "digital-design", label: "Digital Design", href: prefix + "digital-design.html#all-works" },
       { key: "industrial-design", label: "Industrial Design", href: prefix + "industrial-design.html#all-works" },
       { key: "art-practice", label: "Art Practice", href: prefix + "art-practice.html#all-works" }
@@ -577,13 +653,14 @@
       if (!link) return;
       var isSecondary = link.getAttribute("data-primary-nav-level") === "secondary";
       var visualLink = isSecondary ? nav.querySelector(".rail-group-link") : link;
+      var indicatorTargetChanged = selectedLink !== visualLink;
       var shouldUpdateSecondarySelection = updateSecondarySelection !== false;
       links.forEach(function (item) {
         if (item === visualLink || (isSecondary && shouldUpdateSecondarySelection && item === link)) item.setAttribute("aria-current", "page");
         else item.removeAttribute("aria-current");
       });
       selectedLink = visualLink;
-      positionIndicator(selectedLink, animate !== false);
+      if (indicatorTargetChanged || animate !== false) positionIndicator(selectedLink, animate !== false);
     }
 
     function syncForUrl(url) {
@@ -615,7 +692,11 @@
       // Keep the source page's primary indicator moving, but let the
       // destination page be the only place where the secondary underline
       // is drawn. This prevents a source+destination double animation.
-      selectLink(link, true, false);
+      var targetVisualLink = link.getAttribute("data-primary-nav-level") === "secondary"
+        ? nav.querySelector(".rail-group-link")
+        : link;
+      var indicatorNeedsToMove = previousSelectedLink !== targetVisualLink;
+      selectLink(link, indicatorNeedsToMove, false);
 
       try {
         window.sessionStorage.setItem("portfolio-rail-source-animated", "1");
@@ -623,8 +704,7 @@
         // The destination page keeps its existing fallback animation.
       }
 
-      var indicatorNeedsToMove = previousSelectedLink !== selectedLink;
-      var delay = !indicatorNeedsToMove || window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      var delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches
         ? 0
         : Math.max(parseFloat(getComputedStyle(indicator).transitionDuration) * 1000 || 320, CLICK_EFFECT_NAVIGATION_DELAY);
       pendingNavigationTimer = window.setTimeout(function () {
