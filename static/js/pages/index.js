@@ -38,5 +38,13 @@
     marqueeCleanup = setupMarqueeMotion();
   }
 
-  document.addEventListener("DOMContentLoaded", initializePage);
+  window.__portfolioPageHooks = window.__portfolioPageHooks || {};
+  window.__portfolioPageHooks.active = {
+    cleanup: function () {
+      if (typeof marqueeCleanup === "function") marqueeCleanup();
+      marqueeCleanup = null;
+    }
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initializePage, { once: true });
+  else initializePage();
 }());

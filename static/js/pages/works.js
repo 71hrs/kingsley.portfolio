@@ -43,5 +43,14 @@
     revealCleanup = setupScrollReveal() || null;
   }
 
-  document.addEventListener("DOMContentLoaded", initializePage);
+  document.documentElement.dataset.page = "works";
+  window.__portfolioPageHooks = window.__portfolioPageHooks || {};
+  window.__portfolioPageHooks.active = {
+    cleanup: function () {
+      if (revealCleanup) revealCleanup();
+      revealCleanup = null;
+    }
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initializePage, { once: true });
+  else initializePage();
 }());

@@ -176,6 +176,27 @@
   --page-reveal-ease: cubic-bezier(.22, 1, .36, 1);
 }
 
+/* Keep the shared navigation visually continuous across native page changes.
+ * The document can still load normally, but the rail/header is carried
+ * between same-origin pages instead of flashing out and back in. */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .portfolio-rail,
+  .mobile-site-header {
+    view-transition-name: portfolio-navigation;
+  }
+
+  ::view-transition-group(portfolio-navigation),
+  ::view-transition-old(portfolio-navigation),
+  ::view-transition-new(portfolio-navigation) {
+    animation-duration: 0s;
+  }
+}
+
 /* Keep the shell height stable while browser chrome expands or collapses.
  * The small viewport is intentionally used as the fallback target so the
  * page does not reflow underneath a changing mobile browser toolbar. */

@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  var beyondCleanup = null;
 
   function initializeBeyondCarousel() {
     var carousel = document.querySelector("[data-about-beyond-carousel]");
@@ -368,5 +369,18 @@
     };
   }
 
-  document.addEventListener("DOMContentLoaded", initializeBeyondCarousel);
+  function initializePage() {
+    if (beyondCleanup) beyondCleanup();
+    beyondCleanup = initializeBeyondCarousel() || null;
+  }
+
+  window.__portfolioPageHooks = window.__portfolioPageHooks || {};
+  window.__portfolioPageHooks.active = {
+    cleanup: function () {
+      if (beyondCleanup) beyondCleanup();
+      beyondCleanup = null;
+    }
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initializePage, { once: true });
+  else initializePage();
 }());

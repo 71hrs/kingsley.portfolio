@@ -22,6 +22,19 @@
     '400 1em "Just Another Hand"'
   ];
 
+  function hasFreshNavigationIntent() {
+    try {
+      var target = new URL(window.location.href);
+      var currentKey = target.pathname + target.search + target.hash;
+      return window.sessionStorage.getItem("portfolio-navigation-intent") === currentKey;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  var isInternalNavigation = hasFreshNavigationIntent();
+  var localSectionNavCleanup = null;
+
   function setupSharedTabTitle() {
     document.title = SHARED_TAB_TITLE;
   }
@@ -74,6 +87,7 @@
     ? window.performance.getEntriesByType("navigation")[0]
     : null;
   var skipPageEntry = pageKeyFromUrl(window.location.href) === "works"
+    || isInternalNavigation
     || (initialNavigationEntry && initialNavigationEntry.type === "back_forward");
 
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && !skipPageEntry) {
@@ -97,6 +111,175 @@
         document.documentElement.dataset.pageEntry = "ready";
       });
     });
+  }
+
+  function setupShellNavigation() {
+    // A file:// document cannot fetch its sibling HTML pages from the
+    // browser without crossing the local-file security boundary. Let those
+    // links use the browser's native navigation; the persistent shell route
+    // is intentionally enabled only for HTTP(S), including localhost and
+    // the hosted site.
+    if (window.__portfolioShellNavigation || window.location.protocol === "file:") return;
+
+    var activeRequest = null;
+    var shellPages = ["index", "works", "digital-design", "industrial-design", "art-practice", "about"];
+
+    function isShellPage(url) {
+      return shellPages.indexOf(pageKeyFromUrl(url)) !== -1;
+    }
+
+    function getPageStyles(nextDocument, target) {
+      var styles = Array.prototype.map.call(nextDocument.querySelectorAll('link[rel="stylesheet"]'), function (link) {
+        return new URL(link.getAttribute("href"), target.href).href;
+      });
+      var loaded = Array.prototype.map.call(document.querySelectorAll('link[rel="stylesheet"]'), function (link) {
+        return new URL(link.href, window.location.href).href;
+      });
+      return styles.filter(function (href, index) {
+        return styles.indexOf(href) === index && loaded.indexOf(href) === -1;
+      });
+    }
+
+    function loadStyles(nextDocument, target) {
+      var styles = getPageStyles(nextDocument, target);
+      return Promise.all(styles.map(function (href) {
+        return new Promise(function (resolve) {
+          var link = document.createElement("link");
+          link.rel = "stylesheet";
+          link.href = href;
+          link.onload = resolve;
+          link.onerror = resolve;
+          document.head.appendChild(link);
+        });
+      }));
+    }
+
+    function loadPageScript(nextDocument, target) {
+      var source = Array.prototype.map.call(nextDocument.querySelectorAll("script[src]"), function (script) {
+        return script.getAttribute("src");
+      }).map(function (src) {
+        return new URL(src, target.href).href;
+      }).find(function (src) {
+        return /\/static\/js\/pages\/[^/]+\.js(?:\?|$)/.test(src);
+      });
+      if (!source) return Promise.resolve();
+
+      return new Promise(function (resolve) {
+        var script = document.createElement("script");
+        script.src = source;
+        script.async = false;
+        script.onload = resolve;
+        script.onerror = resolve;
+        document.body.appendChild(script);
+      });
+    }
+
+    function scrollToTarget(target) {
+      window.requestAnimationFrame(function () {
+        if (target.hash) {
+          var destination = document.getElementById(decodeURIComponent(target.hash.slice(1)));
+          if (destination) {
+            destination.scrollIntoView({ behavior: "auto", block: "start" });
+            return;
+          }
+        }
+        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      });
+    }
+
+    function renderPage(nextDocument, target, pushHistory) {
+      var currentContent = document.querySelector(".portfolio-content");
+      var nextContent = nextDocument.querySelector(".portfolio-content");
+      if (!currentContent || !nextContent) {
+        window.location.assign(target.href);
+        return Promise.resolve();
+      }
+
+      var currentHook = window.__portfolioPageHooks && window.__portfolioPageHooks.active;
+      if (currentHook && typeof currentHook.cleanup === "function") currentHook.cleanup();
+      if (window.__portfolioPageHooks) window.__portfolioPageHooks.active = null;
+      if (localSectionNavCleanup) {
+        localSectionNavCleanup();
+        localSectionNavCleanup = null;
+      }
+
+      function updateShell() {
+        if (pushHistory) window.history.pushState({}, "", target.href);
+        document.body.className = nextDocument.body.className || "";
+        document.title = nextDocument.title || SHARED_TAB_TITLE;
+        currentContent.replaceWith(document.importNode(nextContent, true));
+        document.documentElement.dataset.pageEntry = "ready";
+        document.documentElement.dataset.fonts = "ready";
+        if (window.__portfolioRailSelection) window.__portfolioRailSelection.syncForUrl(target.href);
+        setupPlaceholders();
+        localSectionNavCleanup = setupLocalSectionNav() || null;
+        scrollToTarget(target);
+      }
+
+      if (typeof document.startViewTransition === "function") {
+        return document.startViewTransition(updateShell).finished.catch(function () {
+          // A browser can reject a transition when the document is resized
+          // or interrupted mid-navigation. The shell update already happened,
+          // so keep the same-document route instead of falling back to a full
+          // reload that would flash the persistent rail again.
+        }).then(function () {
+          return loadPageScript(nextDocument, target);
+        });
+      }
+
+      updateShell();
+      return loadPageScript(nextDocument, target);
+    }
+
+    function navigate(target, pushHistory) {
+      if (activeRequest && typeof activeRequest.abort === "function") activeRequest.abort();
+      activeRequest = typeof AbortController === "function" ? new AbortController() : null;
+      var requestOptions = { headers: { Accept: "text/html" } };
+      if (activeRequest) requestOptions.signal = activeRequest.signal;
+
+      return fetch(target.href, requestOptions)
+        .then(function (response) {
+          if (!response.ok) throw new Error("Navigation request failed");
+          return response.text();
+        })
+        .then(function (html) {
+          var nextDocument = new DOMParser().parseFromString(html, "text/html");
+          return loadStyles(nextDocument, target).then(function () {
+            return renderPage(nextDocument, target, pushHistory);
+          });
+        })
+        .catch(function (error) {
+          if (error && error.name === "AbortError") return;
+          window.location.assign(target.href);
+        });
+    }
+
+    function handleClick(event) {
+      if ((event.button != null && event.button !== 0) || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      var link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+      if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+      if (!link.closest(".rail-primary-nav") && !link.closest(".mobile-site-menu")) return;
+
+      var target;
+      try {
+        target = new URL(link.href, window.location.href);
+      } catch (error) {
+        return;
+      }
+      if (target.origin !== window.location.origin || !isShellPage(target) || target.href === window.location.href) return;
+      if (target.pathname === window.location.pathname && target.search === window.location.search) return;
+
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      navigate(target, true);
+    }
+
+    document.addEventListener("click", handleClick, true);
+    window.addEventListener("popstate", function () {
+      var target = new URL(window.location.href);
+      if (isShellPage(target)) navigate(target, false);
+    });
+    window.__portfolioShellNavigation = true;
   }
 
   function setupClickRays() {
@@ -1028,9 +1211,10 @@
     setupClickRays();
     setupRailFooter();
     setupPrimaryNavigation();
+    setupShellNavigation();
     setupMobileNavigation();
     setupPlaceholders();
-    setupLocalSectionNav();
+    localSectionNavCleanup = setupLocalSectionNav() || null;
     setupRailSelection();
     setupInternalNavigation();
 
