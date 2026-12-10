@@ -2,7 +2,12 @@
   "use strict";
 
   var SHARED_TAB_TITLE = "Yuhui Qi";
-  var CLICK_EFFECT_NAVIGATION_DELAY = 420;
+  // Keep navigational clicks alive for the same full duration as the
+  // visible click-ray animation. The previous 420ms delay cut the 700ms ray
+  // off halfway through only on links that triggered a page navigation.
+  var CLICK_EFFECT_DURATION = 700;
+  var CLICK_EFFECT_NAVIGATION_DELAY = CLICK_EFFECT_DURATION;
+  var clickEffectController = null;
   var PORTFOLIO_FONT_TIMEOUT = 1200;
   var PORTFOLIO_CRITICAL_FONTS = [
     '400 1em "Portfolio SF Pro"',
@@ -210,7 +215,7 @@
         currentContent.replaceWith(document.importNode(nextContent, true));
         document.documentElement.dataset.pageEntry = "ready";
         document.documentElement.dataset.fonts = "ready";
-        if (window.__portfolioRailSelection) window.__portfolioRailSelection.syncForUrl(target.href);
+        if (window.__portfolioRailSelection) window.__portfolioRailSelection.syncForUrl(target.href, false);
         setupPlaceholders();
         localSectionNavCleanup = setupLocalSectionNav() || null;
         scrollToTarget(target);
@@ -254,6 +259,7 @@
         });
     }
 
+    var navigationRequestId = 0;
     function handleClick(event) {
       if ((event.button != null && event.button !== 0) || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       var link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
@@ -271,7 +277,21 @@
 
       event.preventDefault();
       event.stopImmediatePropagation();
-      navigate(target, true);
+      if (link.closest(".rail-primary-nav")
+        && window.__portfolioRailSelection
+        && typeof window.__portfolioRailSelection.select === "function") {
+        window.__portfolioRailSelection.select(link, true, false);
+      }
+      var requestId = ++navigationRequestId;
+      var startNavigation = function () {
+        if (requestId !== navigationRequestId) return;
+        navigate(target, true);
+      };
+      if (clickEffectController && typeof clickEffectController.waitForCompletion === "function") {
+        clickEffectController.waitForCompletion().then(startNavigation);
+      } else {
+        startNavigation();
+      }
     }
 
     document.addEventListener("click", handleClick, true);
@@ -287,13 +307,13 @@
 
     // This follows the downloaded Jackie Zhang / Framer Click Effects source:
     // wavy mode, 85px effect size, 3px stroke, 0.7s draw-and-fade timing.
-    var duration = 0.7;
-    var navigationRayStorageKey = "portfolio-click-ray-navigation";
-    var navigationRayMaxAge = 2500;
+    var duration = CLICK_EFFECT_DURATION / 1000;
     var effectSize = 42.5;
     var strokeWidth = 3;
     var rayAngles = [45, 90, 135, 180];
     var svgNamespace = "http://www.w3.org/2000/svg";
+    var pendingNativeNavigation = 0;
+    var lastClickTime = -Infinity;
 
     function createWavyPath(angle) {
       var radians = angle * Math.PI / 180;
@@ -349,49 +369,36 @@
 
     function handleClick(event) {
       if ((event.button != null && event.button !== 0) || !Number.isFinite(event.clientX) || !Number.isFinite(event.clientY)) return;
+      lastClickTime = window.performance && typeof window.performance.now === "function"
+        ? window.performance.now()
+        : Date.now();
       showAt(event.clientX, event.clientY);
     }
 
-    function rememberNavigationRay(event) {
-      if (!event || !Number.isFinite(event.clientX) || !Number.isFinite(event.clientY)) return;
-      try {
-        window.sessionStorage.setItem(navigationRayStorageKey, JSON.stringify({
-          x: event.clientX,
-          y: event.clientY,
-          time: Date.now()
-        }));
-      } catch (error) {
-        // The source-page animation remains the fallback when storage is unavailable.
-      }
+    function now() {
+      return window.performance && typeof window.performance.now === "function"
+        ? window.performance.now()
+        : Date.now();
     }
 
-    function replayNavigationRay() {
-      var storedRay = null;
-      try {
-        storedRay = JSON.parse(window.sessionStorage.getItem(navigationRayStorageKey) || "null");
-        window.sessionStorage.removeItem(navigationRayStorageKey);
-      } catch (error) {
-        storedRay = null;
+    clickEffectController = {
+      getRemainingDuration: function () {
+        return Math.max(0, CLICK_EFFECT_DURATION - (now() - lastClickTime));
+      },
+      waitForCompletion: function () {
+        var remaining = this.getRemainingDuration();
+        return remaining > 0
+          ? new Promise(function (resolve) { window.setTimeout(resolve, remaining); })
+          : Promise.resolve();
       }
-      if (!storedRay || !Number.isFinite(storedRay.x) || !Number.isFinite(storedRay.y)) return;
-      if (!Number.isFinite(storedRay.time) || Date.now() - storedRay.time > navigationRayMaxAge) return;
-      showAt(storedRay.x, storedRay.y);
-    }
+    };
 
     var pendingCardNavigation = 0;
     function handleCaptureClick(event) {
-      var clickedLink = event.target && event.target.closest ? event.target.closest("a[href]") : null;
-      var isModifiedClick = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
-      var shouldDeferToDestinationReplay = clickedLink
-        && !isModifiedClick
-        && (clickedLink.classList.contains("mobile-site-menu-link--secondary")
-          || clickedLink.closest(".mobile-site-menu")
-          || clickedLink.classList.contains("rail-brand"));
-
-      // Run the click feedback in the capture phase. This is deliberately
-      // before rail navigation handlers, so the visual response starts on
-      // the click itself instead of waiting for a destination-page replay.
-      if (!shouldDeferToDestinationReplay) handleClick(event);
+      // Run the click feedback in the capture phase, before navigation owns
+      // the event. Every physical click gets exactly one visual response;
+      // navigation no longer stores it for a second replay on the next page.
+      handleClick(event);
     }
 
     function handleDocumentClick(event) {
@@ -412,39 +419,43 @@
           pendingCardNavigation = window.setTimeout(function () {
             pendingCardNavigation = 0;
             window.location.assign(target.href);
-          }, CLICK_EFFECT_NAVIGATION_DELAY);
+          }, clickEffectController.getRemainingDuration());
           return;
         }
       }
 
-      var navigationTarget = null;
-      var isFullPageNavigation = false;
-      if (navigationLink && !isModifiedClick && navigationLink.target !== "_blank" && !navigationLink.hasAttribute("download")) {
-        try {
-          navigationTarget = new URL(navigationLink.href, window.location.href);
-        } catch (error) {
-          navigationTarget = null;
-        }
-        isFullPageNavigation = navigationTarget
-          && navigationTarget.origin === window.location.origin
-          && (navigationTarget.pathname !== window.location.pathname
-            || navigationTarget.search !== window.location.search);
+      if (!navigationLink || isModifiedClick || navigationLink.target === "_blank" || navigationLink.hasAttribute("download")) return;
+
+      var navigationTarget;
+      try {
+        navigationTarget = new URL(navigationLink.href, window.location.href);
+      } catch (error) {
+        return;
       }
 
-      var isDesktopRailNavigation = navigationLink && navigationLink.closest(".rail-primary-nav");
-      var shouldReplayNavigationRay = isFullPageNavigation && (
-        !isDesktopRailNavigation
-        && (navigationLink.getAttribute("data-primary-nav-level") === "secondary"
-        || navigationLink.classList.contains("mobile-site-menu-link--secondary")
-        || navigationLink.closest(".mobile-site-menu")
-        || navigationLink.classList.contains("rail-brand"))
-      );
-      if (shouldReplayNavigationRay) rememberNavigationRay(event);
+      var isFullPageNavigation = navigationTarget.origin === window.location.origin
+        && (navigationTarget.pathname !== window.location.pathname
+          || navigationTarget.search !== window.location.search);
+      var isDesktopRailNavigation = navigationLink.closest(".rail-primary-nav");
+      var isShellNavigation = window.__portfolioShellNavigation
+        && (navigationLink.closest(".rail-primary-nav") || navigationLink.closest(".mobile-site-menu"));
+
+      // Desktop rail links are owned by setupRailSelection, and HTTP(S) shell
+      // links are owned by setupShellNavigation. All other same-origin page
+      // links still need the same full-duration delay when native navigation
+      // is unavoidable (for example file:// previews and the rail brand).
+      if (isFullPageNavigation && !isDesktopRailNavigation && !isShellNavigation) {
+        event.preventDefault();
+        if (pendingNativeNavigation) window.clearTimeout(pendingNativeNavigation);
+        pendingNativeNavigation = window.setTimeout(function () {
+          pendingNativeNavigation = 0;
+          window.location.assign(navigationTarget.href);
+        }, clickEffectController.getRemainingDuration());
+      }
     }
 
     document.addEventListener("click", handleCaptureClick, true);
     document.addEventListener("click", handleDocumentClick);
-    replayNavigationRay();
   }
 
   function setupMobileNavigation() {
@@ -846,10 +857,10 @@
       if (indicatorTargetChanged || animate !== false) positionIndicator(selectedLink, animate !== false);
     }
 
-    function syncForUrl(url) {
+    function syncForUrl(url, animate) {
       var page = primaryNavKeyFromUrl(url);
       var link = links.find(function (item) { return item.getAttribute("data-primary-nav-key") === page; });
-      if (link) selectLink(link, true);
+      if (link) selectLink(link, animate !== false);
       document.querySelectorAll(".mobile-site-menu a").forEach(function (item) {
         item.toggleAttribute("aria-current", item.getAttribute("data-primary-nav-key") === page);
       });
@@ -889,7 +900,12 @@
 
       var delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches
         ? 0
-        : Math.max(parseFloat(getComputedStyle(indicator).transitionDuration) * 1000 || 320, CLICK_EFFECT_NAVIGATION_DELAY);
+        : Math.max(
+          parseFloat(getComputedStyle(indicator).transitionDuration) * 1000 || 320,
+          clickEffectController && typeof clickEffectController.getRemainingDuration === "function"
+            ? clickEffectController.getRemainingDuration()
+            : CLICK_EFFECT_NAVIGATION_DELAY
+        );
       pendingNavigationTimer = window.setTimeout(function () {
         pendingNavigationTimer = 0;
         window.location.assign(target.href);
