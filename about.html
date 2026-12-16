@@ -9,8 +9,9 @@
     <link rel="preload" href="static/font/sf-pro/SF-Pro-Text-Regular.otf" as="font" type="font/otf" crossorigin>
     <link rel="preload" href="static/font/sf-pro/SF-Pro-Text-Medium.otf" as="font" type="font/otf" crossorigin>
     <link rel="preload" href="static/font/sf-pro/SF-Pro-Text-Semibold.otf" as="font" type="font/otf" crossorigin>
-    <link rel="stylesheet" href="static/css/main.css?v=20261205-shell-nav">
-    <link rel="stylesheet" href="static/css/pages/about.css?v=20261112-font-gate">
+    <link rel="stylesheet" href="static/css/main.css?v=20261215-sidebar-glass">
+    <link rel="preload" href="static/font/allo/allo-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="static/css/pages/about.css?v=20261215-shared-canvas">
   </head>
   <body class="about-page">
     <div class="portfolio-frame">
@@ -23,27 +24,29 @@
       </aside>
 
       <section class="portfolio-content"><div class="portfolio-content-inner">
-        <nav class="page-local-nav about-local-nav" data-local-nav aria-label="About sections"><a href="#between" class="is-active">Between</a><a href="#before">Before</a><a href="#beyond">Beyond</a><a href="#next">Next</a><span class="page-local-nav-indicator" aria-hidden="true"></span></nav>
+        <main class="about-main">
+          <div class="about-profile">
+            <button type="button" class="about-profile-avatar" data-about-card="profile" aria-label="About Yuhui Qi" aria-haspopup="dialog" aria-expanded="false"><img src="static/picture/about/yuhui-qi-avatar.webp" alt="" width="58" height="58" draggable="false"></button>
+            <button type="button" class="about-profile-name" data-about-card="profile" aria-label="About Yuhui Qi" aria-haspopup="dialog" aria-expanded="false"><span>Yuhui Qi</span><svg aria-hidden="true" width="8" height="16" viewBox="1 0 8 16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2 7 8 3 14"/></svg></button>
+          </div>
 
-        <main class="about-main" data-page-entry>
+          <div class="about-story" data-page-entry>
           <section class="about-section" id="between" data-local-section>
             <header class="about-section-header">
-              <h1 class="about-title" data-local-section-title>Designing between worlds.</h1>
+              <h1 class="about-title" data-local-section-title>About me</h1>
               <div class="about-copy">
-                <p>I'm Yuhui Qi, a product designer working between systems and people, technology and culture. The most interesting problems live between worlds, and I turn complex ideas into products that feel clear, useful, and human.</p>
-                <p class="about-facts">8+ years · 0 → 1 · 3M+ users · product leadership</p>
+                <p>I’m Yuhui Qi, a product designer with 8+ years of experience building AI-powered consumer and enterprise products. My work spans 0-to-1 product development and design leadership, with products reaching over 3 million users.<span class="about-reaction" aria-hidden="true">💡</span></p>
               </div>
             </header>
           </section>
 
           <section class="about-section" id="before" data-local-section>
             <header class="about-section-header">
-              <h2 class="about-title" data-local-section-title>Before design came systems.</h2>
+              <h2 class="about-title" data-local-section-title>Education</h2>
               <div class="about-copy">
-                <p>I started in chemical engineering, where I learned to think in systems—structure, constraints, dependencies, and cause and effect. At Parsons, Design and Technology introduced me to another way of seeing: people, behavior, interaction, culture, and expression. Product design became the place where both ways of thinking could coexist.</p>
+                <p>My background in chemical engineering shaped how I think in systems. At Parsons, I brought that perspective into design.</p>
                 <div class="about-list" aria-label="Education">
-                  <p><strong>B.E. Chemical Engineering</strong><span>Zhejiang University of Technology · Hangzhou, China</span></p>
-                  <p><strong>MFA Design and Technology</strong><span>Parsons School of Design · New York, USA</span></p>
+                  <p><span class="about-education-entry"><strong>B.E. Chemical Engineering</strong><span>Zhejiang University of Technology</span></span><span class="about-education-entry"><strong>MFA Design and Technology</strong><span>Parsons School of Design</span></span><span class="about-reaction" aria-hidden="true">🎓</span></p>
                 </div>
               </div>
             </header>
@@ -51,16 +54,63 @@
 
           <section class="about-section" id="beyond" data-local-section>
             <header class="about-section-header">
-              <h2 class="about-title" data-local-section-title>Beyond the product: a wider practice.</h2>
+              <h2 class="about-title" data-local-section-title>Recognition</h2>
               <div class="about-copy">
-                <p>Product is my core practice, but it is not the whole of my practice. Product taught me how to make things useful; culture taught me why people care. That wider practice moves through brand, visual culture, experimental design, and art and technology.</p>
+                <p>My design and art practice has earned international recognition and connected me with creative communities around the world.<span class="about-reaction" aria-hidden="true">🏆</span></p>
               </div>
-              <div class="about-beyond-carousel" data-about-beyond-carousel>
-                  <div class="about-beyond-viewport">
-                    <div class="about-beyond-grid" data-about-beyond-track aria-label="Recognition and practice">
-                  <article class="about-beyond-card">
-                    <h3>Awards</h3>
-                    <ul>
+              <div class="about-card-list" aria-label="Recognition and practice">
+                <p class="about-collection-intro">My work has been recognized across product, digital, and conceptual design.</p>
+                <button type="button" class="about-stack-card" data-about-card="awards" aria-haspopup="dialog" aria-expanded="false">
+                  <span class="about-stack-layer" aria-hidden="true"></span>
+                  <span class="about-stack-layer" aria-hidden="true"></span>
+                  <span class="about-stack-face">
+                    <span class="about-stack-art" data-art="awards" aria-hidden="true"></span>
+                    <span class="about-stack-caption"><strong>Awards</strong><small>awards.yuhuiqi.design</small></span>
+                  </span>
+                </button>
+                <p class="about-collection-intro">My creative work has been exhibited internationally, bringing my ideas into public spaces.</p>
+                <button type="button" class="about-stack-card" data-about-card="exhibitions" aria-haspopup="dialog" aria-expanded="false">
+                  <span class="about-stack-layer" aria-hidden="true"></span>
+                  <span class="about-stack-layer" aria-hidden="true"></span>
+                  <span class="about-stack-face">
+                    <span class="about-stack-art" data-art="exhibitions" aria-hidden="true"></span>
+                    <span class="about-stack-caption"><strong>Exhibitions</strong><small>exhibitions.yuhuiqi.design</small></span>
+                  </span>
+                </button>
+                <p class="about-collection-intro">My work and creative perspective have been featured in design, art, and lifestyle publications.</p>
+                <button type="button" class="about-stack-card" data-about-card="press" aria-haspopup="dialog" aria-expanded="false">
+                  <span class="about-stack-layer" aria-hidden="true"></span>
+                  <span class="about-stack-layer" aria-hidden="true"></span>
+                  <span class="about-stack-face">
+                    <span class="about-stack-art" data-art="press" aria-hidden="true"></span>
+                    <span class="about-stack-caption"><strong>Press</strong><small>press.yuhuiqi.design</small></span>
+                  </span>
+                </button>
+                <p class="about-collection-intro">I contribute to the creative community by reviewing work and evaluating design and art submissions.</p>
+                <button type="button" class="about-stack-card" data-about-card="jury" aria-haspopup="dialog" aria-expanded="false">
+                  <span class="about-stack-layer" aria-hidden="true"></span>
+                  <span class="about-stack-layer" aria-hidden="true"></span>
+                  <span class="about-stack-face">
+                    <span class="about-stack-art" data-art="jury" aria-hidden="true"></span>
+                    <span class="about-stack-caption"><strong>Jury</strong><small>jury.yuhuiqi.design</small></span>
+                  </span>
+                </button>
+              </div>
+              <template data-about-content="profile" data-title="Yuhui Qi">
+                <div class="about-contact-group">
+                  <div class="about-contact-row"><span class="about-contact-label">Name</span><span class="about-contact-value">Yuhui Qi</span></div>
+                </div>
+                <div class="about-contact-group">
+                  <div class="about-contact-row"><span class="about-contact-label">Notes</span><span class="about-contact-value">I turn complex problems into intuitive product experiences, balancing human needs, business goals, and technical constraints.</span></div>
+                </div>
+                <div class="about-contact-group">
+                  <a class="about-contact-row" href="mailto:yuhui.qi@outlook.com"><span class="about-contact-label">Email</span><span class="about-contact-value">yuhui.qi@outlook.com</span></a>
+                  <a class="about-contact-row" href="https://www.linkedin.com/in/kingsley-qi/" target="_blank" rel="noreferrer"><span class="about-contact-label">LinkedIn</span><span class="about-contact-value">linkedin.com/in/kingsley-qi</span></a>
+                  <a class="about-contact-row" href="https://www.instagram.com/backup.7.0" target="_blank" rel="noreferrer"><span class="about-contact-label">Instagram</span><span class="about-contact-value">instagram.com/backup.7.0</span></a>
+                  <a class="about-contact-row" href="static/documents/Resume%20-%20Yuhui%20Qi.pdf" target="_blank" rel="noreferrer"><span class="about-contact-label">Resume</span><span class="about-contact-value">View resume ↗</span></a>
+                </div>
+              </template>
+              <template data-about-content="awards" data-title="Awards"><ul>
                       <li>2026 Red Dot Award: Design Concept — Winner</li>
                       <li>2024 International Design Awards — Honorable Mention</li>
                       <li>2024 w3 Awards — Gold Winner</li>
@@ -70,74 +120,63 @@
                       <li>2024 Vega Digital Awards — Silver Winner</li>
                       <li>2024 American Digital Design Awards — Winner</li>
                       <li>2021 Local Competitions of Young Lions in China — Finalist</li>
-                    </ul>
-                  </article>
-                  <article class="about-beyond-card">
-                    <h3>Exhibitions</h3>
-                    <ul>
+                    </ul></template>
+              <template data-about-content="exhibitions" data-title="Exhibitions"><ul>
                       <li>2026 Red Dot Design Museum Exhibition, Singapore</li>
                       <li>2024 The 6th Shanghai International Design Festival, Shanghai, China</li>
                       <li>2024 Satellite Art Show, Miami, Florida, US</li>
                       <li>2024 The Art of Costume Couture, Los Angeles, California, US</li>
-                    </ul>
-                  </article>
-                  <article class="about-beyond-card">
-                    <h3>Press</h3>
-                    <ul>
+                    </ul></template>
+              <template data-about-content="press" data-title="Press"><ul>
                       <li>2025 China.com / 中华网 — 戚煜辉：在感知与系统之间，延展艺术的可能性</li>
                       <li>2025 ELLE China — 柔光之下，未来生长：艺术家戚煜辉的推测性世界</li>
-                      <li><a href="https://ex.chinadaily.com.cn/exchange/partners/82/rss/channel/cn/columns/snl9a7/stories/WS66b320e7a310054d254ebd33.html" target="_blank" rel="noreferrer">2024 China Daily / 中国日报 — 戚煜辉：科学与艺术的交融</a></li>
+                      <li>2024 China Daily / 中国日报 — 戚煜辉：科学与艺术的交融</li>
                       <li>2024 New York Weekly — Yuhui Qi: Leading Design with Art and Technology</li>
                       <li>2024 Voyage LA — Conversations with Yuhui Qi</li>
                       <li>2024 Voyage ATL — Rising Stars: Meet Yuhui Qi of New York</li>
                       <li>2024 Shoutout LA — Meet Yuhui Qi | Creative Designer &amp; Multidisciplinary Artist</li>
                       <li>2024 Bold Journey — Meet Yuhui Qi</li>
                       <li>2024 Canvas Rebel Magazine — Meet Yuhui Qi</li>
-                    </ul>
-                  </article>
-                  <article class="about-beyond-card">
-                    <h3>Jury</h3>
-                    <ul>
+                    </ul></template>
+              <template data-about-content="jury" data-title="Jury"><ul>
                       <li>2027 Curatone.art Juror</li>
                       <li>2026 Web Design Awards Juror</li>
                       <li>2026 apexart NYC Open Call Juror</li>
                       <li>2025 apexart NYC Open Call Juror</li>
                       <li>2025 apexart International Open Call Juror</li>
                       <li>2024 apexart NYC Open Call Juror</li>
-                    </ul>
-                  </article>
-                  <article class="about-beyond-card">
-                    <h3>Events</h3>
-                    <ul>
-                      <li>2024 The 6th Shanghai International Design Festival GALA, Shanghai, China</li>
-                    </ul>
-                  </article>
-                    </div>
-                  </div>
-                  <div class="about-beyond-controls" aria-label="Recognition and practice navigation">
-                    <button type="button" data-about-beyond-prev aria-label="Previous recognition category">
-                      <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path d="m20 25c-.3838 0-.7676-.1465-1.0605-.4395l-5.5-5.5c-.5859-.5854-.5859-1.5356 0-2.1211l5.5-5.5c.5854-.5859 1.5352-.5859 2.1211 0 .5859.5854.5859 1.5356 0 2.1211l-4.4395 4.4395 4.4395 4.4395c.5859.5854.5859 1.5356 0 2.1211-.293.293-.6768.4395-1.0605.4395z"></path></svg>
-                    </button>
-                    <button type="button" data-about-beyond-next aria-label="Next recognition category">
-                      <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path d="m22.5597 16.9375-5.5076-5.5c-.5854-.5854-1.5323-.5825-2.1157.0039-.5835.5869-.5815 1.5366.0039 2.1211l4.4438 4.4375-4.4438 4.4375c-.5835.5845-.5854 1.5342-.0039 2.1211.2922.2944.676.4414 1.0598.4414.3818 0 .7637-.1455 1.0559-.4375l5.5076-5.5c.2815-.2812.4403-.6636.4403-1.0625s-.1588-.7812-.4403-1.0625z"></path></svg>
-                    </button>
-                  </div>
-              </div>
+                    </ul></template>
             </header>
           </section>
 
           <section class="about-section" id="next" data-local-section>
             <header class="about-section-header">
-              <h2 class="about-title" data-local-section-title>The next product thinks with you.</h2>
+              <h2 class="about-title" data-local-section-title>Looking ahead</h2>
               <div class="about-copy">
-                <p>The next boundary I'm interested in is between human judgment and machine intelligence. I want to build intelligent products that use AI as product behavior, not just as a feature—products that help people understand information, make better decisions, and stay informed and in control. The direction is simple: human judgment remains central, while AI expands what a product can notice, explain, and help us do. Designing for shared intelligence.</p>
+                <p>I'm exploring AI products that help people understand information and make decisions while keeping human judgment in control.<span class="about-reaction" aria-hidden="true">✨</span></p>
               </div>
             </header>
           </section>
+        <div class="about-message-bar">
+          <a class="about-message-link" href="mailto:yuhui.qi@outlook.com" aria-label="Email Yuhui Qi">Message</a>
+        </div>
+          </div>
         </main>
+        <div class="about-panel-backdrop" data-about-backdrop hidden></div>
+        <aside class="about-detail-panel" data-about-panel role="dialog" aria-labelledby="about-panel-title" hidden>
+          <button type="button" class="about-panel-handle" data-about-handle aria-label="Close details"><span></span></button>
+          <div class="about-panel-header">
+            <div><p class="about-panel-kicker">Yuhui Qi</p><h2 id="about-panel-title"></h2></div>
+            <div class="about-panel-close-slot">
+              <button type="button" class="about-panel-close" data-about-close aria-label="Close details"></button>
+              <span class="about-panel-close-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+          </div>
+          <div class="about-panel-content" data-about-panel-content></div>
+        </aside>
       </div></section>
     </div>
     <div data-state="default" data-visible="false" class="custom-cursor-ring" aria-hidden="true"></div><div data-state="default" data-visible="false" class="custom-cursor-dot" aria-hidden="true"></div>
-    <script src="static/js/main.js" defer></script><script src="static/js/pages/about.js?v=20260908-0110" defer></script>
+    <script src="static/js/main.js?v=20261215-sticky-layout" defer></script><script src="static/js/pages/about.js?v=20261215-panel-width" defer></script>
   </body>
 </html>

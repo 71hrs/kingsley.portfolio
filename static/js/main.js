@@ -8,6 +8,7 @@
   var CLICK_EFFECT_DURATION = 700;
   var CLICK_EFFECT_NAVIGATION_DELAY = CLICK_EFFECT_DURATION;
   var clickEffectController = null;
+
   var PORTFOLIO_FONT_TIMEOUT = 1200;
   var PORTFOLIO_CRITICAL_FONTS = [
     '400 1em "Portfolio SF Pro"',
@@ -82,7 +83,7 @@
     if (page === "project") {
       if (/\/work\/valentino-beauty\.html$/.test(pathname)) return "digital-design";
       if (/\/work\/(?:chem-guard|glamhub)\.html$/.test(pathname)) return "industrial-design";
-      if (/\/work\/(?:organisms-utopia|the-underground-palace|wave)\.html$/.test(pathname)) return "art-practice";
+      if (/\/work\/(?:organisms-utopia|the-living-archive|the-underground-palace|wave)\.html$/.test(pathname)) return "art-practice";
       return "product-design";
     }
     return page;
@@ -302,6 +303,89 @@
     window.__portfolioShellNavigation = true;
   }
 
+  function setupClickSound() {
+    if (window.__portfolioClickSoundReady) return;
+    window.__portfolioClickSoundReady = true;
+
+    // Match the synthesis and gesture handling used by sasi.codes.
+    var clickable = 'a, button, [role="button"], [role="link"], summary';
+    var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    var context = null;
+    var tone = null;
+
+    function getContext() {
+      if (!AudioContextClass) return null;
+      if (!context) context = new AudioContextClass();
+      return context;
+    }
+
+    function getTone(ctx) {
+      if (tone) return tone;
+      var rate = ctx.sampleRate;
+      tone = ctx.createBuffer(1, Math.floor(0.012 * rate), rate);
+      var samples = tone.getChannelData(0);
+      for (var i = 0; i < samples.length; i++) {
+        var t = i / rate;
+        samples[i] = Math.sin(2 * Math.PI * 1250 * t) * Math.exp(-1800 * t);
+      }
+      return tone;
+    }
+
+    function playTone(ctx) {
+      var source = ctx.createBufferSource();
+      source.buffer = getTone(ctx);
+      var filterOne = ctx.createBiquadFilter();
+      var filterTwo = ctx.createBiquadFilter();
+      filterOne.type = filterTwo.type = "lowpass";
+      filterOne.frequency.value = filterTwo.frequency.value = 1900;
+      var gain = ctx.createGain();
+      gain.gain.value = 0.25;
+      source.connect(filterOne);
+      filterOne.connect(filterTwo);
+      filterTwo.connect(gain);
+      gain.connect(ctx.destination);
+      source.onended = function () {
+        source.disconnect(); filterOne.disconnect(); filterTwo.disconnect(); gain.disconnect();
+      };
+      source.start();
+    }
+
+    function unlock() {
+      try {
+        var ctx = getContext();
+        if (!ctx) return;
+        getTone(ctx);
+        if (ctx.state !== "running") ctx.resume().catch(function () {});
+      } catch (error) {}
+    }
+
+    function play() {
+      try {
+        var ctx = getContext();
+        if (!ctx) return;
+        if (ctx.state !== "running") {
+          ctx.resume().then(function () { playTone(ctx); }).catch(function () {});
+        } else {
+          playTone(ctx);
+        }
+      } catch (error) {}
+    }
+
+    document.addEventListener("click", function (event) {
+      if (event.target && event.target.closest && event.target.closest(clickable)) play();
+    }, true);
+    var gestureOptions = { capture: true, passive: true };
+    document.addEventListener("pointerdown", function (event) {
+      if (event.pointerType === "mouse") unlock();
+    }, gestureOptions);
+    document.addEventListener("pointerup", function (event) {
+      if (event.pointerType !== "mouse") unlock();
+    }, gestureOptions);
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") unlock();
+    }, gestureOptions);
+  }
+
   function setupClickRays() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -395,6 +479,8 @@
 
     var pendingCardNavigation = 0;
     function handleCaptureClick(event) {
+      if (event.target && event.target.closest &&
+          event.target.closest(".about-profile [data-about-card], .is-profile-panel [data-about-close], .is-profile-panel [data-about-handle]")) return;
       // Run the click feedback in the capture phase, before navigation owns
       // the event. Every physical click gets exactly one visual response;
       // navigation no longer stores it for a second replay on the next page.
@@ -565,11 +651,7 @@
     var railBottom = document.querySelector(".rail-bottom");
     if (!railBottom) return;
 
-    railBottom.innerHTML = '<div class="rail-footer-divider" aria-hidden="true"></div><div class="rail-footer-meta"><p class="rail-copyright">© 2026 Yuhui Qi</p><nav class="rail-social-links" aria-label="Social links"><a class="rail-social-link rail-social-link--linkedin" href="https://www.linkedin.com/in/kingsley-qi/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.3 8.5H3.2V20h3.1V8.5ZM4.75 3A1.8 1.8 0 1 0 4.75 6.6 1.8 1.8 0 0 0 4.75 3ZM8.8 8.5V20h3.1v-5.7c0-1.5.3-3 2.2-3 1.9 0 1.9 1.8 1.9 3.1V20H19v-6.3c0-3.1-.7-5.5-4.4-5.5-1.8 0-3 .9-3.5 1.7h-.1V8.5H8.8Z"></path></svg></a><a class="rail-social-link rail-social-link--instagram" href="https://www.instagram.com/backup.7.0" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.35" cy="6.65" r="0.85" fill="currentColor" stroke="none"></circle></svg></a><a class="rail-social-link rail-social-link--resume" href="static/documents/Resume%20-%20Yuhui%20Qi.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.75 2.75h5.1l5.4 5.4v13.1H6.75a1.5 1.5 0 0 1-1.5-1.5V4.25a1.5 1.5 0 0 1 1.5-1.5Z"></path><path d="M11.85 2.75v5.4h5.4"></path><path d="M12 11.25v6"></path><path d="m9.5 14.75 2.5 2.5 2.5-2.5"></path></svg></a></nav></div>';
-    var resumeLink = railBottom.querySelector(".rail-social-link--resume");
-    if (resumeLink && pageKeyFromUrl(window.location.href) === "project") {
-      resumeLink.href = "../static/documents/Resume%20-%20Yuhui%20Qi.pdf";
-    }
+    railBottom.innerHTML = '<div class="rail-footer-divider" aria-hidden="true"></div><div class="rail-footer-meta"><p class="rail-copyright">© 2026 Yuhui Qi</p></div>';
   }
 
   function setupPlaceholders() {
@@ -1224,6 +1306,7 @@
 
   function initializeSharedRuntime() {
     setupSharedTabTitle();
+    setupClickSound();
     setupClickRays();
     setupRailFooter();
     setupPrimaryNavigation();

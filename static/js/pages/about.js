@@ -1,386 +1,275 @@
 (function () {
   "use strict";
-  var beyondCleanup = null;
 
-  function initializeBeyondCarousel() {
-    var carousel = document.querySelector("[data-about-beyond-carousel]");
-    if (!carousel || carousel.dataset.initialized === "true") return null;
+  function installProfileGlass(pill, id) {
+    if (!pill || !("chrome" in window) || /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) return function () {};
+    var ns = "http://www.w3.org/2000/svg";
+    var svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("width", "0");
+    svg.setAttribute("height", "0");
+    svg.setAttribute("aria-hidden", "true");
+    svg.style.position = "absolute";
+    pill.parentElement.appendChild(svg);
+    var lastSize = "";
 
-    var viewport = carousel.querySelector(".about-beyond-viewport");
-    var track = carousel.querySelector("[data-about-beyond-track]");
-    var previous = carousel.querySelector("[data-about-beyond-prev]");
-    var next = carousel.querySelector("[data-about-beyond-next]");
-    if (!viewport || !track || !previous || !next) return null;
-    var cards = Array.prototype.slice.call(track.querySelectorAll(".about-beyond-card"));
-    if (!cards.length) return null;
-    var position = 0;
+    function element(tag, attrs) {
+      var node = document.createElementNS(ns, tag);
+      Object.keys(attrs).forEach(function (key) { node.setAttribute(key, attrs[key]); });
+      return node;
+    }
+    function update() {
+      var rect = pill.getBoundingClientRect();
+      var w = rect.width, h = rect.height;
+      var size = Math.round(w * 2) + "x" + Math.round(h * 2);
+      if (w < 4 || h < 4 || size === lastSize) return;
+      var canvas = document.createElement("canvas");
+      canvas.width = Math.round(w * 2);
+      canvas.height = Math.round(h * 2);
+      var ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      var width = canvas.width, height = canvas.height;
+      var image = ctx.createImageData(width, height), pixels = image.data;
+      var mx = width / 2, my = height / 2, radius = my, falloff = Math.min(32, my);
+      function erf(x) {
+        var sign = x < 0 ? -1 : 1, t = Math.abs(x), a = 1 / (1 + .3275911 * t);
+        return sign * (1 - (((((1.061405429 * a - 1.453152027) * a + 1.421413741) * a - .284496736) * a + .254829592) * a) * Math.exp(-t * t));
+      }
+      for (var y = 0; y < height; y++) {
+        for (var x = 0; x < width; x++) {
+          var dx = x + .5 - mx, dy = y + .5 - my;
+          var qx = Math.abs(dx) - (mx - radius), qy = Math.abs(dy) - (my - radius);
+          var distance = Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - radius;
+          var bend = distance <= 0 ? 1 + erf(distance / (falloff * Math.SQRT2)) : 0;
+          var specular = distance < 0 ? Math.max(0, 1 + distance / 5) : 0;
+          var i = (y * width + x) * 4;
+          pixels[i] = Math.round(128 - 127 * dx / mx * bend);
+          pixels[i + 1] = Math.round(128 - 127 * dy / my * bend);
+          pixels[i + 2] = Math.round(128 + 127 * Math.min(1, .62 * specular * Math.pow(Math.abs(dy / my), 1.5)));
+          pixels[i + 3] = 255;
+        }
+      }
+      ctx.putImageData(image, 0, 0);
+      var scale = Math.min(34, .82 * Math.min(w, h));
+      var defs = element("defs", {});
+      var filter = element("filter", { id: id, x: 0, y: 0, width: w, height: h, filterUnits: "userSpaceOnUse", "color-interpolation-filters": "sRGB" });
+      function add(tag, attrs) { filter.appendChild(element(tag, attrs)); }
+      add("feImage", { href: canvas.toDataURL(), x: 0, y: 0, width: w, height: h, preserveAspectRatio: "none", result: "map" });
+      add("feGaussianBlur", { in: "SourceGraphic", stdDeviation: .3, result: "soft" });
+      ["R", "G", "B"].forEach(function (channel, index) {
+        add("feDisplacementMap", { in: "soft", in2: "map", scale: scale * [1.04, 1.02, 1][index], xChannelSelector: "R", yChannelSelector: "G", result: "bend" + channel });
+        var matrices = ["1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0", "0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0", "0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0"];
+        add("feColorMatrix", { in: "bend" + channel, type: "matrix", values: matrices[index], result: "only" + channel });
+      });
+      add("feComposite", { in: "onlyR", in2: "onlyG", operator: "arithmetic", k2: 1, k3: 1, result: "rg" });
+      add("feComposite", { in: "rg", in2: "onlyB", operator: "arithmetic", k2: 1, k3: 1, result: "lens" });
+      add("feColorMatrix", { in: "map", type: "matrix", values: "0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 1 0 -0.50196", result: "shine" });
+      add("feComposite", { in: "shine", in2: "lens", operator: "arithmetic", k2: .7, k3: 1 });
+      defs.appendChild(filter);
+      svg.replaceChildren(defs);
+      pill.style.backdropFilter = 'url(#' + id + ') blur(1.2px) saturate(1.6)';
+      pill.style.webkitBackdropFilter = pill.style.backdropFilter;
+      pill.setAttribute("data-profile-lens", "");
+      lastSize = size;
+    }
+    update();
+    var observer = new ResizeObserver(update);
+    observer.observe(pill);
+    return function () {
+      observer.disconnect();
+      svg.remove();
+      pill.removeAttribute("data-profile-lens");
+      pill.style.removeProperty("backdrop-filter");
+      pill.style.removeProperty("-webkit-backdrop-filter");
+    };
+  }
+
+  function initializeAbout() {
+    var page = document.querySelector(".about-page");
+    var panel = document.querySelector("[data-about-panel]");
+    if (!page || !panel) return;
+    var removeProfileGlass = installProfileGlass(document.querySelector(".about-profile-name"), "about-profile-glass");
+    var removeMessageGlass = installProfileGlass(document.querySelector(".about-message-link"), "about-message-glass");
+    var cards = Array.prototype.slice.call(document.querySelectorAll("[data-about-card]"));
+    var backdrop = document.querySelector("[data-about-backdrop]");
+    var closeButton = panel.querySelector("[data-about-close]");
+    var removeCloseGlass = installProfileGlass(closeButton, "about-close-glass");
+    var handle = panel.querySelector("[data-about-handle]");
+    var title = panel.querySelector("#about-panel-title");
+    var content = panel.querySelector("[data-about-panel-content]");
+    var overlay = window.matchMedia("(max-width: 1199px)");
+    var sheet = window.matchMedia("(max-width: 639px)");
+    var previousOverflow = null;
+    var activeCard = null;
+    var hideTimer = null;
     var frame = null;
-    var pointerStart = null;
-    var pointerAxis = null;
-    var dragReleaseTimer = null;
-    var scrollSettleTimer = null;
-    var wheelDrag = null;
-    var wheelReleaseTimer = null;
-    var wheelQuietWindow = 24;
-    var wheelSettleDuration = 240;
-    var scrollAnimationFrame = null;
-    var isScrollAnimating = false;
-    var cleanupHandlers = [];
 
-    viewport.setAttribute("data-drag-surface", "");
-
-    function metrics() {
-      var gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
-      return {
-        gap: gap,
-        step: cards[0].getBoundingClientRect().width + gap
-      };
-    }
-
-    function maximumScrollLeft() {
-      return Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-    }
-
-    function maximumPosition() {
-      return Math.max(0, Math.min(cards.length - 1, Math.ceil(maximumScrollLeft() / metrics().step)));
-    }
-
-    function clampPosition(nextPosition) {
-      return Math.max(0, Math.min(nextPosition, maximumPosition()));
-    }
-
-    function updateState() {
-      previous.disabled = position === 0;
-      next.disabled = position === maximumPosition();
-      cards.forEach(function (card, index) {
-        card.setAttribute("aria-hidden", index === position ? "false" : "true");
-      });
-    }
-
-    function cancelScrollAnimation() {
-      if (scrollAnimationFrame) window.cancelAnimationFrame(scrollAnimationFrame);
-      scrollAnimationFrame = null;
-      isScrollAnimating = false;
-    }
-
-    function animateScrollTo(left, duration) {
-      cancelScrollAnimation();
-      var start = viewport.scrollLeft;
-      var distance = left - start;
-      if (Math.abs(distance) < 1) {
-        viewport.scrollLeft = left;
-        return;
+    function updateModal() {
+      if (!activeCard) return;
+      if (sheet.matches && previousOverflow === null) {
+        previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+      } else if (!sheet.matches && previousOverflow !== null) {
+        document.body.style.overflow = previousOverflow;
+        previousOverflow = null;
       }
-
-      var startedAt = performance.now();
-      duration = duration || 420;
-      isScrollAnimating = true;
-
-      function tick(now) {
-        var progress = Math.min(1, (now - startedAt) / duration);
-        var eased = 1 - Math.pow(1 - progress, 3);
-        viewport.scrollLeft = start + (distance * eased);
-        if (progress < 1) {
-          scrollAnimationFrame = window.requestAnimationFrame(tick);
-          return;
-        }
-        viewport.scrollLeft = left;
-        scrollAnimationFrame = null;
-        isScrollAnimating = false;
-      }
-
-      scrollAnimationFrame = window.requestAnimationFrame(tick);
-    }
-
-    function setPosition(nextPosition, animate, duration) {
-      position = clampPosition(nextPosition);
-      var left = Math.min(position * metrics().step, maximumScrollLeft());
-      if (animate) {
-        animateScrollTo(left, duration);
+      if (overlay.matches) {
+        panel.setAttribute("aria-modal", "true");
+        backdrop.hidden = false;
       } else {
-        cancelScrollAnimation();
-        viewport.scrollLeft = left;
+        panel.removeAttribute("aria-modal");
+        backdrop.hidden = true;
+        backdrop.classList.remove("is-open");
       }
-
-      updateState();
     }
 
-    function settleAfterScroll() {
-      if (pointerStart || isScrollAnimating) return;
-      setPosition(Math.round(viewport.scrollLeft / metrics().step), true, 220);
-    }
-
-    function finishWheelDrag() {
-      if (!wheelDrag || pointerStart || isScrollAnimating) return;
-
-      var elapsed = performance.now() - wheelDrag.lastInputAt;
-      if (elapsed < wheelQuietWindow) {
-        wheelReleaseTimer = window.setTimeout(finishWheelDrag, wheelQuietWindow - elapsed);
-        return;
-      }
-
-      var gesture = wheelDrag;
-      wheelDrag = null;
-      wheelReleaseTimer = null;
-
-      var step = metrics().step;
-      var moved = viewport.scrollLeft - gesture.startLeft;
-      var direction = gesture.direction || (moved === 0 ? 0 : (moved > 0 ? 1 : -1));
-      var threshold = Math.min(14, step * 0.03);
-      var targetPosition = gesture.startPosition;
-      if (Math.abs(moved) >= threshold && direction) {
-        targetPosition += direction;
-      } else {
-        targetPosition = Math.round(viewport.scrollLeft / step);
-      }
-
-      setPosition(targetPosition, true, wheelSettleDuration);
-    }
-
-    function scheduleWheelRelease() {
-      if (wheelReleaseTimer) window.clearTimeout(wheelReleaseTimer);
-      wheelReleaseTimer = window.setTimeout(finishWheelDrag, wheelQuietWindow);
-    }
-
-    function syncPosition() {
-      if (!viewport.clientWidth || !metrics().step) return;
-      position = clampPosition(Math.round(viewport.scrollLeft / metrics().step));
-      updateState();
-    }
-
-    function moveBy(direction) {
-      setPosition(position + direction, true);
-    }
-
-    var handlePrevious = function () { moveBy(-1); };
-    var handleNext = function () { moveBy(1); };
-    previous.addEventListener("click", handlePrevious);
-    next.addEventListener("click", handleNext);
-    cleanupHandlers.push(function () {
-      previous.removeEventListener("click", handlePrevious);
-      next.removeEventListener("click", handleNext);
-    });
-
-    var handleWheel = function (event) {
-      var isHorizontalWheel = Math.abs(event.deltaX) > 0;
-      var isShiftWheelFallback = !isHorizontalWheel && event.shiftKey && Math.abs(event.deltaY) > 0;
-      if (!isHorizontalWheel && !isShiftWheelFallback) return;
-
-      if (scrollSettleTimer) {
-        window.clearTimeout(scrollSettleTimer);
-        scrollSettleTimer = null;
-      }
-      if (isScrollAnimating) cancelScrollAnimation();
-      var delta = isHorizontalWheel ? event.deltaX : event.deltaY;
-      if (event.deltaMode === 1) delta *= 16;
-      if (event.deltaMode === 2) delta *= viewport.clientWidth;
-      if (!wheelDrag) {
-        wheelDrag = {
-          startLeft: viewport.scrollLeft,
-          startPosition: clampPosition(Math.round(viewport.scrollLeft / metrics().step)),
-          direction: delta > 0 ? 1 : -1,
-          lastInputAt: performance.now()
-        };
-      } else {
-        wheelDrag.direction = delta > 0 ? 1 : -1;
-        wheelDrag.lastInputAt = performance.now();
-      }
-
-      event.preventDefault();
-      viewport.scrollLeft = Math.max(0, Math.min(
-        maximumScrollLeft(),
-        viewport.scrollLeft + delta
-      ));
-      scheduleWheelRelease();
-    };
-    viewport.addEventListener("wheel", handleWheel, { passive: false });
-    cleanupHandlers.push(function () { viewport.removeEventListener("wheel", handleWheel); });
-
-    var handleScroll = function () {
+    function openPanel(card) {
+      var key = card.getAttribute("data-about-card");
+      var template = document.querySelector('[data-about-content="' + key + '"]');
+      if (!template) return;
+      if (hideTimer) window.clearTimeout(hideTimer);
       if (frame) window.cancelAnimationFrame(frame);
+      if (activeCard) activeCard.setAttribute("aria-expanded", "false");
+      activeCard = card;
+      card.setAttribute("aria-expanded", "true");
+      title.textContent = template.getAttribute("data-title");
+      panel.classList.toggle("is-profile-panel", key === "profile");
+      panel.querySelector(".about-panel-kicker").textContent = key === "profile" ? "Profile" : "Yuhui Qi";
+      content.replaceChildren(template.content.cloneNode(true));
+      content.scrollTop = 0;
+      panel.hidden = false;
+      updateModal();
+      page.classList.add("is-about-panel-open");
       frame = window.requestAnimationFrame(function () {
-        frame = null;
-        syncPosition();
+        frame = window.requestAnimationFrame(function () {
+          panel.classList.add("is-open");
+          if (overlay.matches) backdrop.classList.add("is-open");
+          (window.matchMedia("(max-width: 639px)").matches ? handle : closeButton).focus({ preventScroll: true });
+          frame = null;
+        });
       });
-      if (scrollSettleTimer) window.clearTimeout(scrollSettleTimer);
-      if (wheelDrag) {
-        scheduleWheelRelease();
-      } else if (!pointerStart && !isScrollAnimating) {
-        scrollSettleTimer = window.setTimeout(function () {
-          scrollSettleTimer = null;
-          settleAfterScroll();
-        }, 48);
-      }
-    };
-    viewport.addEventListener("scroll", handleScroll, { passive: true });
-    cleanupHandlers.push(function () { viewport.removeEventListener("scroll", handleScroll); });
-
-    var handleScrollEnd = function () {
-      if (wheelDrag) return;
-      settleAfterScroll();
-    };
-    viewport.addEventListener("scrollend", handleScrollEnd);
-    cleanupHandlers.push(function () { viewport.removeEventListener("scrollend", handleScrollEnd); });
-
-    var handlePointerDown = function (event) {
-      if (event.pointerType === "mouse" && event.button !== 0) return;
-
-      if (dragReleaseTimer) window.clearTimeout(dragReleaseTimer);
-      if (scrollSettleTimer) window.clearTimeout(scrollSettleTimer);
-      if (wheelReleaseTimer) window.clearTimeout(wheelReleaseTimer);
-      wheelDrag = null;
-      cancelScrollAnimation();
-      pointerStart = {
-        x: event.clientX,
-        y: event.clientY,
-        scrollLeft: viewport.scrollLeft,
-        position: position,
-        lastX: event.clientX,
-        lastTime: performance.now(),
-        velocity: 0
-      };
-      pointerAxis = null;
-      viewport.setPointerCapture(event.pointerId);
-    };
-    viewport.addEventListener("pointerdown", handlePointerDown);
-    cleanupHandlers.push(function () { viewport.removeEventListener("pointerdown", handlePointerDown); });
-
-    var handlePointerMove = function (event) {
-      if (!pointerStart) return;
-
-      var deltaX = event.clientX - pointerStart.x;
-      var deltaY = event.clientY - pointerStart.y;
-      if (!pointerAxis && Math.hypot(deltaX, deltaY) > 3) {
-        pointerAxis = Math.abs(deltaX) > Math.abs(deltaY) ? "horizontal" : "vertical";
-      }
-      if (pointerAxis !== "horizontal") return;
-
-      event.preventDefault();
-      viewport.classList.add("is-dragging");
-      var now = performance.now();
-      var elapsed = Math.max(1, now - pointerStart.lastTime);
-      pointerStart.velocity = (pointerStart.lastX - event.clientX) / elapsed;
-      pointerStart.lastX = event.clientX;
-      pointerStart.lastTime = now;
-      viewport.scrollLeft = Math.max(0, Math.min(
-        maximumScrollLeft(),
-        pointerStart.scrollLeft - deltaX
-      ));
-    };
-    viewport.addEventListener("pointermove", handlePointerMove);
-    cleanupHandlers.push(function () { viewport.removeEventListener("pointermove", handlePointerMove); });
-
-    function finishPointerDrag(clientX) {
-      if (!pointerStart) return;
-
-      if (pointerAxis === "horizontal") {
-        var step = metrics().step;
-        var dragDistance = pointerStart.x - clientX;
-        var dragThreshold = Math.min(28, step * 0.055);
-        var targetPosition = pointerStart.position;
-        var draggedEnough = Math.abs(dragDistance) >= dragThreshold;
-        var flickedEnough = Math.abs(pointerStart.velocity) >= 0.08;
-        if (draggedEnough || flickedEnough) {
-          targetPosition += dragDistance > 0 ? 1 : -1;
-        } else {
-          targetPosition = Math.round(viewport.scrollLeft / step);
-        }
-        setPosition(targetPosition, true);
-      }
-
-      pointerStart = null;
-      pointerAxis = null;
-      dragReleaseTimer = window.setTimeout(function () {
-        viewport.classList.remove("is-dragging");
-        dragReleaseTimer = null;
-      }, 320);
     }
 
-    function endPointer(event) {
-      if (!pointerStart) return;
-      finishPointerDrag(event.clientX);
-      if (viewport.hasPointerCapture(event.pointerId)) viewport.releasePointerCapture(event.pointerId);
-    }
-
-    var cancelPointer = function () {
-      if (!pointerStart) return;
-      pointerStart = null;
-      pointerAxis = null;
-      viewport.classList.remove("is-dragging");
-      if (dragReleaseTimer) {
-        window.clearTimeout(dragReleaseTimer);
-        dragReleaseTimer = null;
-      }
-    };
-
-    viewport.addEventListener("pointerup", endPointer);
-    viewport.addEventListener("pointercancel", endPointer);
-    cleanupHandlers.push(function () {
-      viewport.removeEventListener("pointerup", endPointer);
-      viewport.removeEventListener("pointercancel", endPointer);
-    });
-    var handleLostPointerCapture = function () {
-      if (pointerStart && pointerAxis === "horizontal") {
-        finishPointerDrag(pointerStart.lastX);
-        return;
-      }
-      cancelPointer();
-    };
-    viewport.addEventListener("lostpointercapture", handleLostPointerCapture);
-    window.addEventListener("blur", cancelPointer);
-    cleanupHandlers.push(function () {
-      viewport.removeEventListener("lostpointercapture", handleLostPointerCapture);
-      window.removeEventListener("blur", cancelPointer);
-    });
-
-    var handleKeydown = function (event) {
-      if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        moveBy(-1);
-      }
-      if (event.key === "ArrowRight") {
-        event.preventDefault();
-        moveBy(1);
-      }
-    };
-    viewport.addEventListener("keydown", handleKeydown);
-    cleanupHandlers.push(function () { viewport.removeEventListener("keydown", handleKeydown); });
-
-    function handleResize() {
+    function closePanel(restoreFocus) {
+      if (!activeCard) return;
+      var previous = activeCard;
+      activeCard = null;
+      previous.setAttribute("aria-expanded", "false");
       if (frame) window.cancelAnimationFrame(frame);
-      frame = window.requestAnimationFrame(function () {
-        frame = null;
-        setPosition(position, false);
-      });
+      panel.classList.remove("is-open");
+      backdrop.classList.remove("is-open");
+      page.classList.remove("is-about-panel-open");
+      panel.removeAttribute("aria-modal");
+      if (previousOverflow !== null) {
+        document.body.style.overflow = previousOverflow;
+        previousOverflow = null;
+      }
+      if (hideTimer) window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(function () {
+        if (!activeCard) {
+          panel.hidden = true;
+          backdrop.hidden = true;
+        }
+      }, 310);
+      if (restoreFocus) previous.focus({ preventScroll: true });
     }
 
-    window.addEventListener("resize", handleResize, { passive: true });
-    cleanupHandlers.push(function () { window.removeEventListener("resize", handleResize); });
-    carousel.dataset.initialized = "true";
-    viewport.tabIndex = 0;
-    setPosition(0, false);
+    function onCardClick(event) { openPanel(event.currentTarget); }
+    function onCloseClick() { closePanel(true); }
+    function onOutsidePointer(event) {
+      if (activeCard && !panel.contains(event.target) && !event.target.closest("[data-about-card]")) closePanel(false);
+    }
+    var dragStart = null;
+    var dragged = false;
+    function onHandleDown(event) {
+      if (event.button !== 0) return;
+      dragStart = { y: event.clientY, time: performance.now() };
+      dragged = false;
+      handle.setPointerCapture(event.pointerId);
+      panel.classList.add("is-dragging");
+    }
+    function onHandleMove(event) {
+      if (!dragStart) return;
+      var distance = Math.max(0, event.clientY - dragStart.y);
+      if (distance > 4) dragged = true;
+      panel.style.setProperty("--sheet-drag", (distance * .35) + "px");
+    }
+    function onHandleUp(event) {
+      if (!dragStart) return;
+      var distance = Math.max(0, event.clientY - dragStart.y);
+      var velocity = distance / Math.max(1, performance.now() - dragStart.time) * 1000;
+      dragStart = null;
+      panel.classList.remove("is-dragging");
+      panel.style.removeProperty("--sheet-drag");
+      if (distance > 100 || velocity > 700) closePanel(true);
+    }
+    function onHandleClick() {
+      if (!dragged) closePanel(true);
+      dragged = false;
+    }
+    function onKeydown(event) {
+      if (!activeCard) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closePanel(true);
+      } else if (event.key === "Tab" && overlay.matches) {
+        var focusable = Array.prototype.slice.call(panel.querySelectorAll("button, a[href], [tabindex]:not([tabindex='-1'])")).filter(function (el) { return el.getClientRects().length > 0; });
+        var first = focusable[0];
+        var last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    }
+    function onResize() {
+      updateModal();
+      if (activeCard && overlay.matches && panel.classList.contains("is-open")) backdrop.classList.add("is-open");
+    }
+
+    cards.forEach(function (card) { card.addEventListener("click", onCardClick); });
+    closeButton.addEventListener("click", onCloseClick);
+    backdrop.addEventListener("click", onCloseClick);
+    document.addEventListener("pointerdown", onOutsidePointer);
+    handle.addEventListener("pointerdown", onHandleDown);
+    handle.addEventListener("pointermove", onHandleMove);
+    handle.addEventListener("pointerup", onHandleUp);
+    handle.addEventListener("pointercancel", onHandleUp);
+    handle.addEventListener("click", onHandleClick);
+    document.addEventListener("keydown", onKeydown);
+    overlay.addEventListener("change", onResize);
 
     return function () {
-      if (scrollSettleTimer) window.clearTimeout(scrollSettleTimer);
-      if (wheelReleaseTimer) window.clearTimeout(wheelReleaseTimer);
-      wheelDrag = null;
-      cancelScrollAnimation();
-      cleanupHandlers.forEach(function (cleanup) { cleanup(); });
+      removeProfileGlass();
+      removeMessageGlass();
+      removeCloseGlass();
+      if (previousOverflow !== null) document.body.style.overflow = previousOverflow;
+      if (hideTimer) window.clearTimeout(hideTimer);
+      if (frame) window.cancelAnimationFrame(frame);
+      cards.forEach(function (card) { card.removeEventListener("click", onCardClick); });
+      closeButton.removeEventListener("click", onCloseClick);
+      backdrop.removeEventListener("click", onCloseClick);
+      document.removeEventListener("pointerdown", onOutsidePointer);
+      handle.removeEventListener("pointerdown", onHandleDown);
+      handle.removeEventListener("pointermove", onHandleMove);
+      handle.removeEventListener("pointerup", onHandleUp);
+      handle.removeEventListener("pointercancel", onHandleUp);
+      handle.removeEventListener("click", onHandleClick);
+      document.removeEventListener("keydown", onKeydown);
+      overlay.removeEventListener("change", onResize);
+      page.classList.remove("is-about-panel-open");
     };
   }
 
-  function initializePage() {
-    if (beyondCleanup) beyondCleanup();
-    beyondCleanup = initializeBeyondCarousel() || null;
-  }
-
+  var cleanup = initializeAbout();
   window.__portfolioPageHooks = window.__portfolioPageHooks || {};
   window.__portfolioPageHooks.active = {
     cleanup: function () {
-      if (beyondCleanup) beyondCleanup();
-      beyondCleanup = null;
+      if (cleanup) cleanup();
+      cleanup = null;
     }
   };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initializePage, { once: true });
-  else initializePage();
 }());
