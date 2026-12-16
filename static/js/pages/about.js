@@ -159,9 +159,9 @@
       content.scrollTop = 0;
       panel.hidden = false;
       updateModal();
-      page.classList.add("is-about-panel-open");
       frame = window.requestAnimationFrame(function () {
         frame = window.requestAnimationFrame(function () {
+          page.classList.add("is-about-panel-open");
           panel.classList.add("is-open");
           if (overlay.matches) backdrop.classList.add("is-open");
           (window.matchMedia("(max-width: 639px)").matches ? handle : closeButton).focus({ preventScroll: true });

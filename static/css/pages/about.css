@@ -10,6 +10,8 @@
 body.about-page {
   --about-panel-width: max(300px, calc((100vw - var(--portfolio-rail-column)) / 3 - 28px));
   --about-panel-space: calc(var(--about-panel-width) + 28px);
+  --about-panel-motion-duration: .3s;
+  --about-panel-motion-easing: cubic-bezier(.32,.72,0,1);
   --about-ink: #000;
   --about-muted: #8e8e93;
   --about-bubble: #e9e9eb;
@@ -455,7 +457,7 @@ body.about-page { overflow-x: clip; }
   overflow: hidden;
   transform-origin: 100% 100%;
   pointer-events: none;
-  transition: transform .3s cubic-bezier(.32,.72,0,1);
+  transition: transform var(--about-panel-motion-duration) var(--about-panel-motion-easing);
   background: linear-gradient(180deg, var(--art-top), var(--art-paper) 110px);
 }
 
@@ -724,9 +726,10 @@ a.about-contact-row:hover .about-contact-value { opacity: .7; }
 .about-panel-backdrop.is-open { opacity: 1; }
 
 @media (min-width: 1200px) {
-  .about-main { transition: translate .25s cubic-bezier(.32,.72,0,1); }
+  .about-main {
+    transition: translate var(--about-panel-motion-duration) var(--about-panel-motion-easing);
+  }
   .about-page.is-about-panel-open .about-main {
-    width: min(520px, calc(100% - var(--about-panel-space)));
     translate: calc(var(--about-panel-space) / -2) 0;
   }
 }
