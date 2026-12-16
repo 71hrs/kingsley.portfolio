@@ -93,9 +93,9 @@
     var cards = Array.prototype.slice.call(document.querySelectorAll("[data-about-card]"));
     var backdrop = document.querySelector("[data-about-backdrop]");
     var closeButton = panel.querySelector("[data-about-close]");
-    var removeCloseGlass = installProfileGlass(closeButton, "about-close-glass");
     var handle = panel.querySelector("[data-about-handle]");
     var title = panel.querySelector("#about-panel-title");
+    var panelIcon = panel.querySelector("[data-about-panel-icon]");
     var content = panel.querySelector("[data-about-panel-content]");
     var overlay = window.matchMedia("(max-width: 1199px)");
     var sheet = window.matchMedia("(max-width: 639px)");
@@ -134,7 +134,27 @@
       card.setAttribute("aria-expanded", "true");
       title.textContent = template.getAttribute("data-title");
       panel.classList.toggle("is-profile-panel", key === "profile");
-      panel.querySelector(".about-panel-kicker").textContent = key === "profile" ? "Profile" : "Yuhui Qi";
+      var panelDetails = {
+        profile: { subtitle: "Product designer", isProfile: true },
+        awards: { subtitle: "awards.yuhuiqi.design" },
+        exhibitions: { subtitle: "exhibitions.yuhuiqi.design" },
+        press: { subtitle: "press.yuhuiqi.design" },
+        jury: { subtitle: "jury.yuhuiqi.design" }
+      }[key];
+      panel.querySelector(".about-panel-kicker").textContent = panelDetails ? panelDetails.subtitle : "";
+      panelIcon.replaceChildren();
+      panelIcon.classList.toggle("is-placeholder", !(panelDetails && panelDetails.isProfile));
+      if (panelDetails && panelDetails.isProfile) {
+        var avatar = document.querySelector(".about-profile-avatar img");
+        if (avatar) {
+          var panelAvatar = avatar.cloneNode();
+          panelAvatar.removeAttribute("width");
+          panelAvatar.removeAttribute("height");
+          panelIcon.appendChild(panelAvatar);
+        }
+      } else {
+        panelIcon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="9" r="1.4" fill="currentColor"/><path d="m5.5 18 4.3-4.2 2.7 2.2 2.6-2.7 3.4 4.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      }
       content.replaceChildren(template.content.cloneNode(true));
       content.scrollTop = 0;
       panel.hidden = false;
@@ -245,7 +265,6 @@
     return function () {
       removeProfileGlass();
       removeMessageGlass();
-      removeCloseGlass();
       if (previousOverflow !== null) document.body.style.overflow = previousOverflow;
       if (hideTimer) window.clearTimeout(hideTimer);
       if (frame) window.cancelAnimationFrame(frame);
