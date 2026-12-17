@@ -1,7 +1,7 @@
 /* The reference thread uses 420px, 20px gutters and 16px message text. */
 @font-face {
   font-family: "Allo";
-  src: url("../../font/allo/allo-variable.woff2") format("woff2");
+  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/allo/allo-variable.woff2") format("woff2");
   font-style: normal;
   font-weight: 400 600;
   font-display: optional;

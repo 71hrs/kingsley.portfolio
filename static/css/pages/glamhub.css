@@ -1,0 +1,5 @@
+
+
+.project-carousel--glamhub-outcome .project-carousel__slide--media-only .project-media-split__media {
+  padding: clamp(0.875rem, 2vw, 2rem);
+}

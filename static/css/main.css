@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Portfolio SF Pro";
-  src: url("../font/sf-pro/SF-Pro-Text-Regular.otf") format("opentype");
+  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/sf-pro/SF-Pro-Text-Regular.otf") format("opentype");
   font-style: normal;
   font-weight: 400;
   font-display: optional;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: "Pacifico";
-  src: url("../font/pacifico/Pacifico-Regular.ttf") format("truetype");
+  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/pacifico/Pacifico-Regular.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
   font-display: optional;
@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: "Just Another Hand";
-  src: url("../font/just-another-hand/JustAnotherHand-Regular.ttf") format("truetype");
+  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/just-another-hand/JustAnotherHand-Regular.ttf") format("truetype");
   font-style: normal;
   font-weight: 400;
   font-display: optional;
@@ -27,7 +27,7 @@
  * without changing the type treatment those pages already use. */
 @font-face {
   font-family: "SF Pro Text";
-  src: url("../font/sf-pro/sf-pro-text_regular.woff2") format("woff2");
+  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/sf-pro/sf-pro-text_regular.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: optional;
@@ -35,7 +35,7 @@
 
 @font-face {
   font-family: "SF Pro Text";
-  src: url("../font/sf-pro/sf-pro-text_medium.woff2") format("woff2");
+  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/sf-pro/sf-pro-text_medium.woff2") format("woff2");
   font-style: normal;
   font-weight: 500;
   font-display: optional;
@@ -43,7 +43,7 @@
 
 @font-face {
   font-family: "SF Pro Text";
-  src: url("../font/sf-pro/sf-pro-text_semibold.woff2") format("woff2");
+  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/sf-pro/sf-pro-text_semibold.woff2") format("woff2");
   font-style: normal;
   font-weight: 600;
   font-display: optional;
@@ -51,7 +51,7 @@
 
 @font-face {
   font-family: "SF Pro Text";
-  src: url("../font/sf-pro/sf-pro-text_bold.woff2") format("woff2");
+  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/sf-pro/sf-pro-text_bold.woff2") format("woff2");
   font-style: normal;
   font-weight: 700;
   font-display: optional;
@@ -59,7 +59,7 @@
 
 @font-face {
   font-family: "SF Pro Display";
-  src: url("../font/sf-pro/sf-pro-display_regular.woff2") format("woff2");
+  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/sf-pro/sf-pro-display_regular.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: optional;
@@ -67,7 +67,7 @@
 
 @font-face {
   font-family: "SF Pro Display";
-  src: url("../font/sf-pro/sf-pro-display_medium.woff2") format("woff2");
+  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/sf-pro/sf-pro-display_medium.woff2") format("woff2");
   font-style: normal;
   font-weight: 500;
   font-display: optional;
@@ -75,7 +75,7 @@
 
 @font-face {
   font-family: "SF Pro Display";
-  src: url("../font/sf-pro/sf-pro-display_semibold.woff2") format("woff2");
+  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/sf-pro/sf-pro-display_semibold.woff2") format("woff2");
   font-style: normal;
   font-weight: 600;
   font-display: optional;
@@ -83,7 +83,7 @@
 
 @font-face {
   font-family: "SF Pro Display";
-  src: url("../font/sf-pro/sf-pro-display_bold.woff2") format("woff2");
+  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/sf-pro/sf-pro-display_bold.woff2") format("woff2");
   font-style: normal;
   font-weight: 700;
   font-display: optional;
@@ -91,7 +91,7 @@
 
 @font-face {
   font-family: "Portfolio SF Pro";
-  src: url("../font/sf-pro/SF-Pro-Text-Medium.otf") format("opentype");
+  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/sf-pro/SF-Pro-Text-Medium.otf") format("opentype");
   font-style: normal;
   font-weight: 500;
   font-display: optional;
@@ -99,7 +99,7 @@
 
 @font-face {
   font-family: "Portfolio SF Pro";
-  src: url("../font/sf-pro/SF-Pro-Text-Semibold.otf") format("opentype");
+  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/sf-pro/SF-Pro-Text-Semibold.otf") format("opentype");
   font-style: normal;
   font-weight: 600;
   font-display: optional;
@@ -107,7 +107,7 @@
 
 @font-face {
   font-family: "Portfolio SF Pro";
-  src: url("../font/sf-pro/SF-Pro-Text-Bold.otf") format("opentype");
+  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/sf-pro/SF-Pro-Text-Bold.otf") format("opentype");
   font-style: normal;
   font-weight: 700;
   font-display: optional;
@@ -115,7 +115,7 @@
 
 @font-face {
   font-family: "Portfolio SF Pro";
-  src: url("../font/sf-pro/SF-Pro-Display-Black.otf") format("opentype");
+  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/sf-pro/SF-Pro-Display-Black.otf") format("opentype");
   font-style: normal;
   font-weight: 900;
   font-display: optional;
@@ -123,7 +123,7 @@
 
 @font-face {
   font-family: "Portfolio SF Pro";
-  src: url("../font/sf-pro/SF-Pro-Text-MediumItalic.otf") format("opentype");
+  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/sf-pro/SF-Pro-Text-MediumItalic.otf") format("opentype");
   font-style: italic;
   font-weight: 500;
   font-display: optional;
@@ -328,19 +328,13 @@ svg {
 }
 
 /*
- * Font loading is a page-level dependency, not an element-level animation.
- * Keep the complete shared shell out of the first paint until the font
- * registry has resolved, so the rail and marquee cannot render in fallback
- * fonts and then reflow when the local files arrive.
+ * Keep the shared shell visible while optional web fonts resolve. Hiding the
+ * whole frame here recreated the rail on every document navigation, making
+ * the Available pill and selected navigation surface flash even though the
+ * browser carries the rail through its cross-document view transition.
+ * Font-face uses font-display: optional, so a late font response will not
+ * force a visible fallback-to-webfont swap.
  */
-html[data-fonts="pending"] .portfolio-frame {
-  visibility: hidden;
-}
-
-html[data-fonts="ready"] .portfolio-frame,
-html:not([data-fonts]) .portfolio-frame {
-  visibility: visible;
-}
 
 html[data-page-entry="pending"] [data-page-entry] {
   opacity: 0;
@@ -649,6 +643,15 @@ html[data-page-entry="ready"] [data-page-entry] {
   transform-origin: left center;
   animation: rail-subnav-underline-draw 0.95s cubic-bezier(0.22, 0.9, 0.25, 1) forwards;
   will-change: clip-path;
+}
+
+/* A project detail keeps the same Works category selected as its source
+ * page. Treat that underline as persistent navigation state instead of
+ * replaying the draw animation during every project document load. */
+.project-page .rail-subnav-link[aria-current="page"] .rail-project-name::after {
+  animation: none;
+  clip-path: none;
+  will-change: auto;
 }
 
 /* Each label gets its own drawn line so the endpoints follow its own wordmark. */

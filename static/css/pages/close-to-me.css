@@ -1,0 +1,32 @@
+/* Close To Me compares two tall user flows side by side. Keep this dedicated
+ * composition local to the project; the artwork and its rhythm are specific
+ * to this section. */
+.close-to-me-user-flows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-content);
+  margin-top: var(--space-media);
+}
+
+.close-to-me-user-flows > * {
+  min-width: 0;
+}
+
+.close-to-me-user-flows .project-media-frame {
+  height: 100%;
+  margin: 0;
+}
+
+.close-to-me-user-flows .project-media-frame > .project-media {
+  min-height: 12rem;
+}
+
+.close-to-me-user-flows .project-media-frame--contain > .project-media {
+  padding: clamp(1rem, 3vw, 3rem);
+}
+
+@media (max-width: 39.999rem) {
+  .close-to-me-user-flows {
+    grid-template-columns: 1fr;
+  }
+}

@@ -169,3 +169,127 @@
   line-height: 1.05;
   text-align: center;
 }
+
+html.chem-guard .project-page-article .chem-guard-phone-slide {
+        display: block;
+        padding: 0;
+        overflow: hidden;
+      }
+
+      html.chem-guard .project-page-article .chem-guard-phone-slide > .project-media-cluster {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(0.75rem, 1.5vw, 1.5rem);
+        padding: clamp(1rem, 2vw, 2rem);
+      }
+
+      html.chem-guard .project-page-article .chem-guard-phone-group > .project-media-frame {
+        display: grid;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+        place-items: center;
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      html.chem-guard .project-page-article .chem-guard-phone-group .project-media {
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+
+      html.chem-guard #communication-design .chem-guard-communication-carousel {
+        width: 100%;
+        max-width: none;
+        overflow: visible;
+      }
+
+      html.chem-guard #communication-design .chem-guard-communication-carousel > .project-carousel__viewport {
+        width: calc(100vw - var(--project-carousel-rail-stop));
+        max-width: none;
+        margin-left: calc(var(--project-carousel-rail-stop) - var(--project-carousel-parent-inset));
+      }
+
+      html.chem-guard #communication-design .chem-guard-communication-carousel .project-carousel__track {
+        padding-inline: var(--project-carousel-content-inset);
+      }
+
+      html.chem-guard #communication-design .chem-guard-scene-slide {
+        display: block;
+        padding: 0 !important;
+      }
+
+      html.chem-guard #communication-design .chem-guard-scene-slide > .project-media-split__media {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        grid-column: 1 / -1;
+        margin: 0;
+        padding: 0 !important;
+      }
+
+      html.chem-guard #communication-design .chem-guard-scene-slide .project-carousel__media-visual {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none !important;
+        max-height: none !important;
+        object-fit: cover !important;
+      }
+
+      html.chem-guard .project-page-article .chem-guard-neural-headset-slide {
+        display: block;
+        padding: 0 !important;
+      }
+
+      html.chem-guard .project-page-article .chem-guard-neural-headset-slide > .project-media-split__media {
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        grid-column: 1 / -1;
+        margin: 0;
+        padding: 0 !important;
+      }
+
+      html.chem-guard .project-page-article .chem-guard-neural-headset-slide .project-carousel__media-visual {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+        max-width: none !important;
+        max-height: none !important;
+        object-fit: cover !important;
+      }
+
+      html.chem-guard #problem .project-media-grid--2 {
+        aspect-ratio: 16 / 9;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        gap: clamp(0.625rem, 1vw, 1rem);
+        padding: clamp(0.875rem, 2vw, 2rem);
+        box-sizing: border-box;
+        border: var(--project-outline);
+        border-radius: var(--project-radius);
+        background: var(--project-surface);
+        overflow: hidden;
+      }
+
+      html.chem-guard #problem .project-media-grid--2 .project-media-frame {
+        min-height: 0;
+        border-radius: clamp(0.5rem, 1vw, 1rem);
+      }
+
+      html.chem-guard #problem .project-media-grid--2 .project-media-frame > .project-media {
+        min-height: 0;
+        object-fit: cover;
+      }

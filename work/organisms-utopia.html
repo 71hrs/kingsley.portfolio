@@ -1,126 +1,21 @@
 <!doctype html>
 <html lang="en" class="portfolio-document project-page" data-fonts="pending">
   <head>
-    <style>
-      .project-page-article .project-carousel--organism-models .project-carousel__slide--media-only .project-media-split__media {
-        box-sizing: border-box;
-        display: grid;
-        width: 100%;
-        min-width: 0;
-        min-height: 0;
-        padding: clamp(2.25rem, 4vw, 4.5rem) clamp(1.5rem, 3vw, 3rem);
-        place-items: center;
-        overflow: hidden;
-      }
 
-      .project-page-article .project-carousel--organism-models .project-carousel__slide--media-only .project-carousel__media-visual {
-        display: block;
-        width: auto;
-        height: auto;
-        max-width: 100%;
-        max-height: 100%;
-        min-width: 0;
-        min-height: 0;
-        object-fit: contain;
-        object-position: center center;
-      }
-      .project-page-article .project-anchors-visual {
-        display: grid;
-        width: 100%;
-        height: auto;
-        min-height: 0;
-        aspect-ratio: 16 / 9;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-template-rows: minmax(0, 1fr);
-        gap: 0;
-        padding: clamp(0.9rem, 1.5vw, 1.5rem);
-        box-sizing: border-box;
-        border: var(--project-outline);
-        border-radius: var(--project-radius);
-        background: var(--project-surface);
-        overflow: hidden;
-      }
-
-      .project-page-article .project-anchors-visual__item {
-        display: grid;
-        grid-template-rows: auto auto;
-        row-gap: 3rem;
-        align-items: center;
-        align-content: center;
-        min-width: 0;
-        min-height: 0;
-        margin: 0;
-        overflow: visible;
-        border-radius: calc(var(--project-radius) - 0.25rem);
-        background: var(--project-surface);
-      }
-
-      .project-page-article .project-anchors-visual__image {
-        display: block;
-        width: 90%;
-        height: auto;
-        max-width: 100%;
-        max-height: 100%;
-        margin-inline: auto;
-        border-radius: clamp(0.6rem, 1vw, 1rem);
-        object-fit: contain;
-        object-position: center;
-      }
-
-      .project-page-article .project-anchors-visual__caption {
-        position: static;
-        width: min(100%, 28rem);
-        margin: 0 auto;
-        color: var(--project-heading);
-        text-align: center;
-        text-wrap: balance;
-        pointer-events: none;
-      }
-
-      .project-page-article .project-anchors-visual__label {
-        display: block;
-        margin-bottom: 0.2rem;
-        color: var(--project-heading);
-        font-family: "Just Another Hand", cursive;
-        font-size: clamp(1.05rem, 1.35vw, 1.5rem);
-        font-weight: 400;
-        letter-spacing: 0;
-        line-height: 1;
-      }
-
-      .project-page-article .project-anchors-visual__copy {
-        display: block;
-        font-family: "Just Another Hand", cursive;
-        font-size: clamp(1.35rem, 2vw, 2.2rem);
-        line-height: 1;
-      }
-
-      @media (max-width: 700px) {
-        .project-page-article .project-anchors-visual {
-          aspect-ratio: auto;
-          grid-template-columns: 1fr;
-          grid-template-rows: repeat(2, minmax(0, 1fr));
-        }
-
-        .project-page-article .project-anchors-visual__item {
-          aspect-ratio: 16 / 10;
-        }
-      }
-    </style>
     <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Organisms Utopia — a speculative design project by Yuhui Qi and Ruby Wang."><title>Yuhui Qi</title>
-    <link rel="icon" href="../static/picture/home/brand/favicon.webp" type="image/webp"><link rel="preload" href="../static/font/sf-pro/SF-Pro-Text-Regular.otf" as="font" type="font/otf" crossorigin><link rel="preload" href="../static/font/sf-pro/SF-Pro-Text-Medium.otf" as="font" type="font/otf" crossorigin><link rel="preload" href="../static/font/sf-pro/SF-Pro-Text-Semibold.otf" as="font" type="font/otf" crossorigin> <link rel="preload" href="../static/font/sf-pro/SF-Pro-Display-Black.otf" as="font" type="font/otf" crossorigin><link rel="stylesheet" href="../static/css/main.css?v=20261216-cursor-uniform"><link rel="stylesheet" href="../static/css/pages/project.css?v=20260911-5-font-gate">
     <script>
       window.addEventListener("DOMContentLoaded", () => {
         const copy = document.querySelector(".project-copy--intro");
         if (!copy) return;
-        copy.style.fontWeight = "350";
-        copy.style.color = "rgba(29, 29, 31, 0.64)";
-        copy.replaceChildren(...[
+                copy.replaceChildren(...[
           "Organisms Utopia is a speculative ecosystem where humans and marine organisms live through mutual exchange. It imagines a future in which the boundary between body and environment becomes porous.",
           "Through wearable organisms, habitat maps, and moving image, the project gives this fictional ecology a physical presence and asks what another relationship between humans and other forms of life might feel like."
         ].map((text) => { const paragraph = document.createElement("p"); paragraph.textContent = text; return paragraph; }));
       });
     </script>
+      <link rel="stylesheet" href="../static/css/main.css?v=20261217-rail-continuity">
+      <link rel="stylesheet" href="../static/css/pages/project.css?v=20261217-project-standard">
+        <link rel="stylesheet" href="../static/css/pages/organisms-utopia.css?v=20261217-project-local">
   </head>
   <body><div class="portfolio-frame"><aside class="portfolio-rail" aria-label="Portfolio sidebar"><div class="rail-top"><nav class="rail-header" aria-label="Site utilities"><a class="rail-brand" href="../index.html" aria-label="Yuhui Qi home"><img class="rail-brand-image" src="../static/picture/home/brand/yuhuiqi-logo.svg" alt=""></a><a class="connect-pill" href="mailto:yuhui.qi@outlook.com"><span class="status-dot" aria-hidden="true"></span>Available</a></nav><nav class="rail-navigation" aria-label="Primary navigation"><ul class="rail-primary-nav"><li><a class="rail-project-link" href="../index.html"><span class="rail-project-name">Overview</span><span class="rail-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span></a></li><li><a class="rail-project-link" href="../works.html" aria-current="page"><span class="rail-project-name">Works</span><span class="rail-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span></a></li><li><a class="rail-project-link" href="../about.html"><span class="rail-project-name">About</span><span class="rail-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span></a></li></ul></nav></div><div class="rail-bottom"><div class="rail-external-links"><a href="mailto:yuhui.qi@outlook.com">Email <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a><a href="https://www.linkedin.com/in/kingsley-qi/" target="_blank" rel="noreferrer">LinkedIn <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a></div><p class="rail-copyright">© 2026 Yuhui Qi</p></div></aside><section class="project-content portfolio-content"><div class="portfolio-content-inner"><article class="project-page-article project-apple-standard" data-page-entry>
   <figure class="project-hero-frame" data-reveal><img class="project-media" src="../static/picture/works/experimental-design/organisms-utopia/organisms-utopia-cover.webp" alt="Organisms Utopia speculative ecosystem"></figure>
@@ -169,5 +64,5 @@
       }
     });
   })();
-</script><script src="../static/js/main.js?v=20261216-page-class-sync" defer></script><script src="../static/js/pages/project.js" defer></script></body>
+</script><script src="../static/js/main.js?v=20261217-font-scope" defer></script><script src="../static/js/pages/project.js" defer></script></body>
 </html>

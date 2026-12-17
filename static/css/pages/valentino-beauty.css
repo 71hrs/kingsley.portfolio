@@ -1,0 +1,36 @@
+
+
+/* Weibo's landscape exports are slightly narrower than the 16:9 card. Keep
+ * the full artwork visible inside the shared white carousel surface instead
+ * of sizing the image to the card width and letting its lower edge overflow. */
+.project-carousel--weibo .project-carousel__slide--media-only .project-media-split__media {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+}
+
+.project-carousel--weibo .project-carousel__media-visual {
+  position: absolute;
+  top: var(--project-device-padding-block);
+  right: var(--project-device-padding-inline);
+  bottom: var(--project-device-padding-block);
+  left: var(--project-device-padding-inline);
+  width: calc(100% - (2 * var(--project-device-padding-inline)));
+  height: calc(100% - (2 * var(--project-device-padding-block)));
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+}
+
+/* Rednote and TikTok screens are individual media assets inside transparent
+ * carousel slides, so the radius belongs to each image or video rather than
+ * the slide or its surrounding spacing. */
+.project-carousel--rednote .project-carousel__media-visual,
+.project-carousel--tiktok .project-carousel__media-visual,
+.project-carousel--wechat .project-carousel__media-visual {
+  border-radius: clamp(0.45rem, 0.8vw, 0.8rem);
+  clip-path: none;
+}

@@ -156,7 +156,6 @@ html.project-page body {
 
 .project-copy--intro {
   margin-top: var(--space-content);
-  font-size: 18px;
 }
 
 .project-overview {
@@ -472,35 +471,6 @@ html.project-page body {
   align-self: center;
 }
 
-.wave-operating-system-frame > .project-media {
-  transform: scale(0.85);
-  transform-origin: center;
-}
-
-/* Wave's mechanism study is a full-bleed paper artifact. The annotation sits
- * above the image so the exported artwork stays clean and reusable. */
-.wave-mechanism-frame {
-  position: relative;
-}
-
-.wave-mechanism-frame > .project-media {
-  object-fit: cover;
-}
-
-.wave-mechanism-annotation {
-  position: absolute;
-  right: 12%;
-  bottom: 13%;
-  z-index: 1;
-  color: rgba(29, 29, 31, 0.72);
-  font-family: "Just Another Hand", cursive;
-  font-size: clamp(1.25rem, 2vw, 2rem);
-  line-height: 1;
-  white-space: nowrap;
-  transform: rotate(-3deg);
-  pointer-events: none;
-}
-
 /* Use when an exported diagram needs a little more breathing room inside its
  * shared surface. The inset belongs to the frame, so the artwork keeps its
  * proportions without being offset or cropped by hand. */
@@ -611,76 +581,6 @@ html.project-page body {
 
 .project-media-cluster--asymmetric-60-40 {
   grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
-}
-
-/* Wave's two code studies share one 16:9 surface and should keep the same
- * visual height inside it. */
-.wave-code-cluster > :first-child > .project-media {
-  height: 100%;
-}
-
-.wave-code-cluster {
-  gap: clamp(0.25rem, 0.5vw, 0.5rem);
-  padding: clamp(1.25rem, 3vw, 3rem);
-}
-
-.wave-code-cluster > .project-media-frame > .project-media {
-  transform: scale(0.9);
-}
-
-.wave-code-cluster > .project-media-frame:first-child > .project-media {
-  transform-origin: right center;
-}
-
-.wave-code-cluster > .project-media-frame > .project-media {
-  border-radius: clamp(0.6rem, 1vw, 1rem);
-}
-
-.wave-code-cluster > .project-media-frame:last-child > .project-media {
-  transform-origin: left center;
-}
-
-.wave-prototype-cluster {
-  gap: clamp(0.75rem, 1.5vw, 1.5rem);
-  padding: clamp(1rem, 2.5vw, 2.5rem);
-}
-
-/* Keep Wave's stacked physical studies on the shared project rhythm: the
- * stack opens with one section-intro gap, then uses the standard module gap. */
-.wave-physical-process-media > .project-media-cluster {
-  margin-top: 0;
-}
-
-.wave-code-cluster .project-media {
-  border-radius: clamp(0.25rem, 0.5vw, 0.5rem);
-}
-
-.wave-prototype-cluster > :first-child > .project-media {
-  height: 100%;
-}
-
-.project-carousel--wave-outcome .project-carousel__slide--media-only .project-media-split__media {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-  padding: 0;
-}
-
-.project-carousel--wave-outcome .project-carousel__media-visual {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  object-fit: cover;
-  object-position: center center;
-  background: #000;
 }
 
 .project-media-cluster--2x2 {
@@ -1183,10 +1083,6 @@ html.project-page body {
   display: none;
 }
 
-.project-carousel--glamhub-outcome .project-carousel__slide--media-only .project-media-split__media {
-  padding: clamp(0.875rem, 2vw, 2rem);
-}
-
 /* Some carousel exports use a non-16:9 source ratio. Keep the complete
  * artwork inside the slide with a real, symmetric inset. */
 .project-carousel__slide--contained .project-media-split__media {
@@ -1205,65 +1101,6 @@ html.project-page body {
   max-height: 100%;
   min-width: 0;
   min-height: 0;
-  object-fit: contain;
-}
-
-/* The organism study exports already include their complete visual surface;
- * let them reach all four edges of the shared carousel card. */
-.project-carousel--organism-studies .project-carousel__slide--media-only .project-media-split__media {
-  padding: 0;
-}
-
-/* Final-form exports are already framed edge-to-edge; keep the black artwork
- * flush with the shared carousel card instead of adding another inset. */
-.project-carousel--organism-final-forms .project-carousel__slide {
-  padding: 0;
-}
-
-.project-carousel--organism-final-forms .project-carousel__slide--media-only .project-media-split__media {
-  padding: 0;
-}
-
-/* The C4D exports are taller than the shared 16:9 carousel card. Keep the
- * artwork fully visible inside an explicit, symmetric inset instead of
- * letting the lower edge disappear behind the slide. */
-.project-carousel--organism-models .project-carousel__slide--media-only .project-media-split__media {
-  box-sizing: border-box;
-  width: 100%;
-  height: 100%;
-  padding: clamp(1.5rem, 3vw, 3rem);
-  overflow: hidden;
-}
-
-.project-carousel--organism-models .project-carousel__slide--media-only .project-carousel__media-visual {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center center;
-}
-
-/* Weibo's landscape exports are slightly narrower than the 16:9 card. Keep
- * the full artwork visible inside the shared white carousel surface instead
- * of sizing the image to the card width and letting its lower edge overflow. */
-.project-carousel--weibo .project-carousel__slide--media-only .project-media-split__media {
-  position: relative;
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-}
-
-.project-carousel--weibo .project-carousel__media-visual {
-  position: absolute;
-  top: var(--project-device-padding-block);
-  right: var(--project-device-padding-inline);
-  bottom: var(--project-device-padding-block);
-  left: var(--project-device-padding-inline);
-  width: calc(100% - (2 * var(--project-device-padding-inline)));
-  height: calc(100% - (2 * var(--project-device-padding-block)));
-  max-width: none;
-  max-height: none;
   object-fit: contain;
 }
 
@@ -1599,16 +1436,6 @@ html.project-page body {
   clip-path: inset(0 round 11%);
 }
 
-/* Rednote and TikTok screens are individual media assets inside transparent
- * carousel slides, so the radius belongs to each image or video rather than
- * the slide or its surrounding spacing. */
-.project-carousel--rednote .project-carousel__media-visual,
-.project-carousel--tiktok .project-carousel__media-visual,
-.project-carousel--wechat .project-carousel__media-visual {
-  border-radius: clamp(0.45rem, 0.8vw, 0.8rem);
-  clip-path: none;
-}
-
 .project-feature-grid .project-feature-copy {
   display: grid;
   gap: var(--space-tight);
@@ -1801,9 +1628,12 @@ html.project-page body {
   line-height: var(--project-type-body-leading);
 }
 
+/* Intro copy also uses .project-copy, so keep its shared typography after the
+ * base copy rule to avoid cascade order changing the project overview style. */
 .project-copy.project-copy--intro {
-  font-weight: 350;
   color: rgba(29, 29, 31, 0.64);
+  font-size: 18px;
+  font-weight: 350;
 }
 
 .project-panel {
