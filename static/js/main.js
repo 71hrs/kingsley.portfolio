@@ -923,10 +923,31 @@
       if (indicatorTargetChanged || animate !== false) positionIndicator(selectedLink, animate !== false);
     }
 
+    function drawCategoryUnderline(link) {
+      if (!link || !link.classList.contains("rail-subnav-link")) return;
+      var name = link.querySelector(".rail-project-name");
+      if (!name) return;
+
+      // Selection and drawing are separate states: aria-current describes
+      // which category is active, while this class starts the visual stroke.
+      if (link._underlineDrawingTimer) window.clearTimeout(link._underlineDrawingTimer);
+      link.classList.remove("is-underline-drawing");
+      void name.offsetWidth;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      link.classList.add("is-underline-drawing");
+      link._underlineDrawingTimer = window.setTimeout(function () {
+        link._underlineDrawingTimer = 0;
+        link.classList.remove("is-underline-drawing");
+      }, 1000);
+    }
+
     function syncForUrl(url, animate) {
       var page = primaryNavKeyFromUrl(url);
       var link = links.find(function (item) { return item.getAttribute("data-primary-nav-key") === page; });
-      if (link) selectLink(link, animate !== false);
+      if (link) {
+        selectLink(link, animate !== false);
+        if (isWorkCategoryNavKey(page)) drawCategoryUnderline(link);
+      }
       document.querySelectorAll(".mobile-site-menu a").forEach(function (item) {
         item.toggleAttribute("aria-current", item.getAttribute("data-primary-nav-key") === page);
       });
@@ -1004,9 +1025,8 @@
     }
 
     var currentPage = primaryNavKeyFromUrl(window.location.href);
-    if (underlinePersistPage === currentPage) {
-      document.documentElement.classList.add("rail-underline-persist");
-    }
+    var shouldDrawInitialUnderline = underlinePersistPage !== currentPage
+      && isWorkCategoryNavKey(currentPage);
     var transitionParts = railTransition ? railTransition.split(">") : [];
     var originPage = transitionParts[0];
     var transitionTarget = transitionParts[1];
@@ -1024,6 +1044,14 @@
       });
     } else {
       positionIndicator(selectedLink, false);
+    }
+
+    if (shouldDrawInitialUnderline) {
+      var activeCategoryLink = links.find(function (link) {
+        return link.classList.contains("rail-subnav-link")
+          && link.getAttribute("data-primary-nav-key") === currentPage;
+      });
+      drawCategoryUnderline(activeCategoryLink);
     }
 
     // Primary rail links use native document navigation. The destination page
@@ -1139,13 +1167,16 @@
       try {
         window.sessionStorage.setItem("portfolio-navigation-intent", getUrlKey(target.href));
         window.sessionStorage.removeItem(scrollMemoryPrefix + getUrlKey(target.href));
-        if (originPage === "project") originPage = "works";
-        if (targetPage === "project") targetPage = "works";
-        if (isWorkCategoryNavKey(originNavPage) && originNavPage === targetNavPage) {
+        if (targetPage === "project"
+          && originPage !== "project"
+          && isWorkCategoryNavKey(originNavPage)
+          && originNavPage === targetNavPage) {
           window.sessionStorage.setItem("portfolio-rail-underline-persist", targetNavPage);
         } else {
           window.sessionStorage.removeItem("portfolio-rail-underline-persist");
         }
+        if (originPage === "project") originPage = "works";
+        if (targetPage === "project") targetPage = "works";
         if (originNavPage && targetNavPage && originNavPage !== targetNavPage) {
           window.sessionStorage.setItem("portfolio-rail-transition", originNavPage + ">" + targetNavPage);
         }

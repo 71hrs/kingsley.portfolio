@@ -638,19 +638,14 @@ html[data-page-entry="ready"] [data-page-entry] {
   background-position: center;
   background-repeat: no-repeat;
   background-size: 100% 100%;
-  clip-path: inset(0 100% 0 0);
   transform: rotate(-1deg);
   transform-origin: left center;
-  animation: rail-subnav-underline-draw 0.95s cubic-bezier(0.22, 0.9, 0.25, 1) forwards;
-  will-change: clip-path;
 }
 
-/* Keep the selected category underline still when navigation stays within
- * that category (for example, opening a project from its gallery). */
-.rail-underline-persist .rail-subnav-link[aria-current="page"] .rail-project-name::after {
-  animation: none;
-  clip-path: none;
-  will-change: auto;
+.rail-subnav-link.is-underline-drawing[aria-current="page"] .rail-project-name::after {
+  clip-path: inset(0 100% 0 0);
+  animation: rail-subnav-underline-draw 0.95s cubic-bezier(0.22, 0.9, 0.25, 1) forwards;
+  will-change: clip-path;
 }
 
 /* Each label gets its own drawn line so the endpoints follow its own wordmark. */
