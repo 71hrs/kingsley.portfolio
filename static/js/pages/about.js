@@ -50,13 +50,7 @@
       title.textContent = template.getAttribute("data-title");
       panel.classList.toggle("is-profile-panel", key === "profile");
       panel.classList.toggle("is-category-panel", key !== "profile");
-      var panelDetails = {
-        profile: { subtitle: "Product designer", isProfile: true },
-        awards: { subtitle: "awards.yuhuiqi.design" },
-        exhibitions: { subtitle: "exhibitions.yuhuiqi.design" },
-        press: { subtitle: "press.yuhuiqi.design" },
-        jury: { subtitle: "jury.yuhuiqi.design" }
-      }[key];
+      var panelDetails = key === "profile" ? { subtitle: "Product designer", isProfile: true } : null;
       panel.querySelector(".about-panel-kicker").textContent = panelDetails ? panelDetails.subtitle : "";
       panelIcon.replaceChildren();
       panelIcon.classList.remove("is-placeholder");

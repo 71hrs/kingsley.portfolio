@@ -547,29 +547,39 @@ body.about-page { overflow-x: clip; }
 .about-panel-kicker { margin-top: 2px; color: #8e8e93; font-size: 14px; line-height: 19px; overflow-wrap: anywhere; }
 .about-panel-header h2 { margin: 0; font-size: 16px; font-weight: 600; line-height: 21px; letter-spacing: -.2px; }
 .about-detail-panel.is-category-panel .about-panel-header {
-  min-height: 0;
-  align-items: flex-start;
-  padding: 25px 76px 16px 24px;
+  min-height: 94px;
+  align-items: center;
+  padding: 20px 76px 20px 24px;
 }
 .about-detail-panel.is-category-panel .about-panel-icon { display: none; }
-.about-detail-panel.is-category-panel .about-panel-content { padding: 0 16px 24px; }
+.about-detail-panel.is-category-panel .about-panel-kicker { display: none; }
+.about-detail-panel.is-category-panel .about-panel-content { padding: 10px 16px 24px; }
 .about-detail-panel.is-category-panel .about-panel-content ul {
   display: block;
   margin: 0;
-  padding: 2px 16px;
-  border: 1px solid rgba(0, 0, 0, .04);
+  padding: 6px 16px;
+  border: 1px solid rgba(0, 0, 0, .075);
   border-radius: 22px;
-  background: rgba(255, 255, 255, .86);
+  background: rgba(255, 255, 255, .94);
   list-style: none;
 }
 .about-detail-panel.is-category-panel .about-panel-content li {
   position: relative;
-  padding: 14px 0;
+  padding: 16px 0;
   border-radius: 0;
   background: transparent;
   font-size: 14px;
   line-height: 20px;
   letter-spacing: -.15px;
+}
+.about-detail-panel.is-category-panel .about-panel-content li strong,
+.about-detail-panel.is-category-panel .about-panel-content li span {
+  display: block;
+}
+.about-detail-panel.is-category-panel .about-panel-content li strong { font-weight: 600; }
+.about-detail-panel.is-category-panel .about-panel-content li span {
+  margin-top: 3px;
+  color: #626267;
 }
 .about-detail-panel.is-category-panel .about-panel-content li + li::before {
   content: "";
