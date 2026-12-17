@@ -66,6 +66,13 @@
     return page;
   }
 
+  function isWorkCategoryNavKey(key) {
+    return key === "product-design"
+      || key === "digital-design"
+      || key === "industrial-design"
+      || key === "art-practice";
+  }
+
   var initialNavigationEntry = window.performance && window.performance.getEntriesByType
     ? window.performance.getEntriesByType("navigation")[0]
     : null;
@@ -410,7 +417,7 @@
       rayAngles.forEach(function (angle) {
         var path = document.createElementNS(svgNamespace, "path");
         path.setAttribute("d", createWavyPath(angle));
-        path.setAttribute("stroke", "#FF6B4A");
+        path.setAttribute("stroke", "#007aff");
         path.setAttribute("stroke-linecap", "round");
         path.setAttribute("fill", "none");
         path.classList.add("portfolio-click-ray");
@@ -982,17 +989,24 @@
 
     var railTransition = null;
     var sourceAnimationCompleted = false;
+    var underlinePersistPage = null;
     try {
       railTransition = window.sessionStorage.getItem("portfolio-rail-transition");
       if (railTransition) window.sessionStorage.removeItem("portfolio-rail-transition");
       sourceAnimationCompleted = window.sessionStorage.getItem("portfolio-rail-source-animated") === "1";
       if (sourceAnimationCompleted) window.sessionStorage.removeItem("portfolio-rail-source-animated");
+      underlinePersistPage = window.sessionStorage.getItem("portfolio-rail-underline-persist");
+      if (underlinePersistPage) window.sessionStorage.removeItem("portfolio-rail-underline-persist");
     } catch (error) {
       railTransition = null;
       sourceAnimationCompleted = false;
+      underlinePersistPage = null;
     }
 
     var currentPage = primaryNavKeyFromUrl(window.location.href);
+    if (underlinePersistPage === currentPage) {
+      document.documentElement.classList.add("rail-underline-persist");
+    }
     var transitionParts = railTransition ? railTransition.split(">") : [];
     var originPage = transitionParts[0];
     var transitionTarget = transitionParts[1];
@@ -1127,6 +1141,11 @@
         window.sessionStorage.removeItem(scrollMemoryPrefix + getUrlKey(target.href));
         if (originPage === "project") originPage = "works";
         if (targetPage === "project") targetPage = "works";
+        if (isWorkCategoryNavKey(originNavPage) && originNavPage === targetNavPage) {
+          window.sessionStorage.setItem("portfolio-rail-underline-persist", targetNavPage);
+        } else {
+          window.sessionStorage.removeItem("portfolio-rail-underline-persist");
+        }
         if (originNavPage && targetNavPage && originNavPage !== targetNavPage) {
           window.sessionStorage.setItem("portfolio-rail-transition", originNavPage + ">" + targetNavPage);
         }

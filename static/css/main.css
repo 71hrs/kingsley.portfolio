@@ -645,10 +645,9 @@ html[data-page-entry="ready"] [data-page-entry] {
   will-change: clip-path;
 }
 
-/* A project detail keeps the same Works category selected as its source
- * page. Treat that underline as persistent navigation state instead of
- * replaying the draw animation during every project document load. */
-.project-page .rail-subnav-link[aria-current="page"] .rail-project-name::after {
+/* Keep the selected category underline still when navigation stays within
+ * that category (for example, opening a project from its gallery). */
+.rail-underline-persist .rail-subnav-link[aria-current="page"] .rail-project-name::after {
   animation: none;
   clip-path: none;
   will-change: auto;
