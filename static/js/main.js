@@ -144,24 +144,26 @@
       }));
     }
 
-    function loadPageScript(nextDocument, target) {
-      var source = Array.prototype.map.call(nextDocument.querySelectorAll("script[src]"), function (script) {
+    function loadPageScripts(nextDocument, target) {
+      var sources = Array.prototype.map.call(nextDocument.querySelectorAll("script[src]"), function (script) {
         return script.getAttribute("src");
       }).map(function (src) {
         return new URL(src, target.href).href;
-      }).find(function (src) {
-        return /\/static\/js\/pages\/[^/]+\.js(?:\?|$)/.test(src);
+      }).filter(function (src, index, allSources) {
+        return allSources.indexOf(src) === index && /\/static\/js\/pages\/[^/]+\.js(?:\?|$)/.test(src);
       });
-      if (!source) return Promise.resolve();
-
-      return new Promise(function (resolve) {
-        var script = document.createElement("script");
-        script.src = source;
-        script.async = false;
-        script.onload = resolve;
-        script.onerror = resolve;
-        document.body.appendChild(script);
-      });
+      return sources.reduce(function (loading, source) {
+        return loading.then(function () {
+          return new Promise(function (resolve) {
+            var script = document.createElement("script");
+            script.src = source;
+            script.async = false;
+            script.onload = resolve;
+            script.onerror = resolve;
+            document.body.appendChild(script);
+          });
+        });
+      }, Promise.resolve());
     }
 
     function scrollToTarget(target) {
@@ -213,12 +215,12 @@
           // so keep the same-document route instead of falling back to a full
           // reload that would flash the persistent rail again.
         }).then(function () {
-          return loadPageScript(nextDocument, target);
+          return loadPageScripts(nextDocument, target);
         });
       }
 
       updateShell();
-      return loadPageScript(nextDocument, target);
+      return loadPageScripts(nextDocument, target);
     }
 
     function navigate(target, pushHistory) {

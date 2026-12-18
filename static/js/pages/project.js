@@ -35,40 +35,77 @@
   }
 
   function setupProjectVideos() {
-    var videos = Array.prototype.slice.call(document.querySelectorAll("video[autoplay]"));
+    var videos = Array.prototype.slice.call(document.querySelectorAll("video[data-project-src]"));
     if (!videos.length) return null;
 
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    function setPlayback(video, shouldPlay) {
-      if (shouldPlay && !reduceMotion) {
+    function loadVideo(video, shouldPlay) {
+      if (!video.hasAttribute("src")) {
+        video.setAttribute("src", video.getAttribute("data-project-src"));
+        video.removeAttribute("data-project-src");
+        video.preload = shouldPlay && !reduceMotion ? "auto" : "metadata";
+        video.load();
+      } else if (shouldPlay && !reduceMotion) {
+        video.preload = "auto";
+      }
+
+      if (!shouldPlay || reduceMotion) {
+        video.pause();
+        return;
+      }
+
+      var playWhenReady = function () {
         var playRequest = video.play();
         if (playRequest && typeof playRequest.catch === "function") {
           playRequest.catch(function () { /* Browser autoplay policy can decline silently. */ });
         }
-        return;
-      }
-      video.pause();
+      };
+
+      if (video.readyState >= 2) playWhenReady();
+      else video.addEventListener("loadeddata", playWhenReady, { once: true });
     }
 
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      videos.forEach(function (video) { setPlayback(video, false); });
-      return null;
-    }
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            loadVideo(entry.target, entry.intersectionRatio >= 0.1);
+          } else {
+            entry.target.pause();
+          }
+        });
+      }, { threshold: [0, 0.1], rootMargin: "600px 0px" });
 
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        setPlayback(entry.target, entry.isIntersecting && entry.intersectionRatio >= 0.1);
+      videos.forEach(function (video) {
+        video.preload = "none";
+        observer.observe(video);
       });
-    }, { threshold: [0, 0.1], rootMargin: "0px 0px -10% 0px" });
 
-    videos.forEach(function (video) {
-      video.pause();
-      observer.observe(video);
-    });
+      return function () {
+        observer.disconnect();
+        videos.forEach(function (video) { video.pause(); });
+      };
+    }
+
+    var checkVisibleVideos = function () {
+      videos.forEach(function (video) {
+        var bounds = video.getBoundingClientRect();
+        var nearViewport = bounds.bottom > -600 && bounds.top < window.innerHeight + 600;
+        var visible = bounds.bottom > 0 && bounds.top < window.innerHeight;
+        if (nearViewport) loadVideo(video, visible);
+        else video.pause();
+      });
+    };
+
+    videos.forEach(function (video) { video.preload = "none"; });
+    window.addEventListener("scroll", checkVisibleVideos, { passive: true });
+    window.addEventListener("resize", checkVisibleVideos);
+    checkVisibleVideos();
 
     return function () {
-      observer.disconnect();
+      window.removeEventListener("scroll", checkVisibleVideos);
+      window.removeEventListener("resize", checkVisibleVideos);
       videos.forEach(function (video) { video.pause(); });
     };
   }
@@ -639,6 +676,34 @@
     };
   }
 
+  function prepareProjectSpecificCarousels() {
+    if (document.documentElement.dataset.projectTheme !== "organisms-utopia") return;
+
+    var organismOrder = ["immuno", "oxyflora", "neutide", "aquaaura"];
+    var tracks = document.querySelectorAll(".project-carousel--organism-studies .project-carousel__track, .project-carousel--organism-final-forms .project-carousel__track");
+
+    Array.prototype.forEach.call(tracks, function (track) {
+      function getOrganism(slide) {
+        var image = slide.querySelector("img");
+        var source = image ? image.getAttribute("src") || "" : "";
+        var match = source.match(/(?:3d-)?(aquaaura|immuno|neutide|oxyflora)\.webp$/i);
+        return match ? match[1].toLowerCase() : "";
+      }
+
+      var slides = Array.prototype.slice.call(track.children).sort(function (a, b) {
+        return organismOrder.indexOf(getOrganism(a)) - organismOrder.indexOf(getOrganism(b));
+      });
+      var hint = track.querySelector(".project-carousel__swipe-hint");
+
+      slides.forEach(function (slide) { slide.classList.remove("project-carousel__slide--hinted"); });
+      slides.forEach(function (slide) { track.appendChild(slide); });
+      if (hint && slides[0]) {
+        slides[0].classList.add("project-carousel__slide--hinted");
+        slides[0].prepend(hint);
+      }
+    });
+  }
+
   function initializeProjectCarousels() {
     var carousels = Array.prototype.slice.call(document.querySelectorAll("[data-project-carousel]"));
     return carousels.map(setupProjectCarousel).filter(Boolean);
@@ -653,8 +718,15 @@
     if (videoEmbedCleanup) projectCleanups.push(videoEmbedCleanup);
     var nextSectionCleanup = setupNextSectionButton();
     if (nextSectionCleanup) projectCleanups.push(nextSectionCleanup);
+    prepareProjectSpecificCarousels();
     projectCleanups = projectCleanups.concat(initializeProjectCarousels());
+    window.__portfolioPageHooks = window.__portfolioPageHooks || {};
+    window.__portfolioPageHooks.active = { cleanup: resetProjectRuntime };
   }
 
-  document.addEventListener("DOMContentLoaded", initializePage);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializePage, { once: true });
+  } else {
+    initializePage();
+  }
 }());

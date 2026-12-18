@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Portfolio SF Pro";
-  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/sf-pro/SF-Pro-Text-Regular.otf") format("opentype");
+  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/sf-pro/sf-pro-text_regular.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: optional;
@@ -91,7 +91,7 @@
 
 @font-face {
   font-family: "Portfolio SF Pro";
-  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/sf-pro/SF-Pro-Text-Medium.otf") format("opentype");
+  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/sf-pro/sf-pro-text_medium.woff2") format("woff2");
   font-style: normal;
   font-weight: 500;
   font-display: optional;
@@ -99,7 +99,7 @@
 
 @font-face {
   font-family: "Portfolio SF Pro";
-  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/sf-pro/SF-Pro-Text-Semibold.otf") format("opentype");
+  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/sf-pro/sf-pro-text_semibold.woff2") format("woff2");
   font-style: normal;
   font-weight: 600;
   font-display: optional;
@@ -107,17 +107,9 @@
 
 @font-face {
   font-family: "Portfolio SF Pro";
-  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/sf-pro/SF-Pro-Text-Bold.otf") format("opentype");
+  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/sf-pro/sf-pro-text_bold.woff2") format("woff2");
   font-style: normal;
   font-weight: 700;
-  font-display: optional;
-}
-
-@font-face {
-  font-family: "Portfolio SF Pro";
-  src: url("https://cdn.jsdelivr.net/gh/71hrs/kingsley.portfolio@715b923029b44809d5ec6bf0db81e34a8140e9aa/static/font/sf-pro/SF-Pro-Display-Black.otf") format("opentype");
-  font-style: normal;
-  font-weight: 900;
   font-display: optional;
 }
 
@@ -856,7 +848,6 @@ html[data-page-entry="ready"] [data-page-entry] {
   width: 0.85rem;
   height: 0.85rem;
   flex: 0 0 auto;
-  animation: next-arrow-bounce 1.6s ease-in-out infinite;
 }
 
 .next-section-label-current {
@@ -929,11 +920,6 @@ input, textarea, [contenteditable="true"] { cursor: text !important; }
 @keyframes next-label-exit {
   from { opacity: 1; transform: translateY(0); }
   to { opacity: 0; transform: translateY(-10px); }
-}
-
-@keyframes next-arrow-bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(2px); }
 }
 
 @keyframes portfolio-click-ray-wavy-draw {

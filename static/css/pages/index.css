@@ -1,58 +1,69 @@
 .overview-main { width: 100%; }
 
+/* The shared shell caps inner content for long-form pages. The homepage stage
+   needs the full column so its introduction and card artwork anchor to the
+   same left and right edges as the desktop reference. */
+.portfolio-home .portfolio-content-inner { max-width: none; }
+
 .overview-section {
+  position: relative;
   min-height: calc(var(--portfolio-viewport-height) - 3rem);
-  display: grid;
-  align-items: center;
-  padding: 4rem 0;
+  display: block;
+  padding: clamp(1rem, 2vh, 2rem) 0 2rem;
 }
 
 .overview-inner {
+  position: relative;
   width: 100%;
-  padding-bottom: 8vh;
+  min-height: calc(var(--portfolio-viewport-height) - 7rem);
 }
 
 .overview-introduction {
-  max-width: 33rem;
-  margin: 0 auto;
-  text-align: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  text-align: left;
 }
 
 .overview-intro-rule {
-  display: block;
+  display: none;
   width: 3.25rem;
   height: 1px;
-  margin: 0 auto 1.5rem;
+  margin: 0 0 1.5rem;
   background: rgba(0, 0, 0, 0.16);
 }
 
 .overview-introduction h1 {
+  max-width: 100%;
   margin: 0;
   color: #1b1a19;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  font-weight: 400;
+  font-family: var(--portfolio-shell-font);
+  font-size: clamp(1.8rem, 3.1vw, 3rem);
+  font-weight: 700;
   letter-spacing: -0.055em;
-  line-height: 1.08;
+  line-height: 0.98;
 }
 
-.overview-introduction p {
-  max-width: 28rem;
-  margin: 0.8rem auto 0;
-  color: #55514e;
-  font-size: clamp(0.95rem, 1.4vw, 1.25rem);
-  font-weight: 400;
-  line-height: 1.5;
-  text-wrap: balance;
+.overview-introduction h1 span { display: block; }
+
+@media (max-width: 90rem) {
+  .overview-introduction h1 { font-size: clamp(1.5rem, 4vw, 2.75rem); }
+  .overview-introduction h1 span { display: inline; }
+  .overview-introduction h1 span + span::before { content: " "; }
 }
 
 /* Five individually colored, patterned cards form the homepage illustration. */
 .overview-card-deck {
   container-type: inline-size;
-  position: relative;
-  width: min(100%, 48rem);
+  position: absolute;
+  right: clamp(0rem, 2vw, 2rem);
+  bottom: clamp(0rem, 3vh, 2rem);
+  width: min(80%, 62rem);
   aspect-ratio: 2.4;
-  margin: clamp(3rem, 8vh, 7rem) auto 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -146,14 +157,26 @@
   }
 }
 
-@media (max-width: 47.99rem) {
+@media (max-width: 62.99rem) {
   .overview-section {
     min-height: calc(var(--portfolio-viewport-height) - 7rem);
     padding: 2rem 0 4rem;
   }
 
-  .overview-inner { padding-bottom: 0; }
-  .overview-card-deck { margin-top: 3.5rem; }
+  .overview-inner { min-height: 0; }
+  .overview-introduction {
+    position: static;
+    max-width: none;
+  }
+  .overview-card-deck {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    margin: 3.5rem auto 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

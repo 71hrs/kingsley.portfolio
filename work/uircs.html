@@ -1,30 +1,21 @@
 <!doctype html>
-<html lang="en" class="portfolio-document project-page" data-fonts="pending">
+<html lang="en" class="portfolio-document project-page" data-project-theme="uircs" data-fonts="pending">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <meta name="description" content="UIRCS — an AI operational system for coordinated infrastructure risk by Yuhui Qi.">
     <title>Yuhui Qi</title>
     <link rel="icon" href="../static/picture/home/brand/favicon.webp" type="image/webp">
-    <link rel="stylesheet" href="../static/css/main.css?v=20261217-stable-ipad-rail">
-    <link rel="stylesheet" href="../static/css/pages/project.css?v=20261217-project-standard">
-    <script>
-      window.addEventListener("DOMContentLoaded", () => {
-        const copy = document.querySelector(".project-copy--intro");
-        if (!copy) return;
-                copy.replaceChildren(...[
-          "UIRCS is an integrated risk-coordination system for urban infrastructure teams working across drainage, power, and transportation.",
-          "It connects signals, investigation, decision rights, intervention, and audit in one governed workflow, helping teams move from fragmented monitoring to coordinated action."
-        ].map((text) => { const paragraph = document.createElement("p"); paragraph.textContent = text; return paragraph; }));
-      });
-    </script>
-  </head>
+    <link rel="stylesheet" href="../static/css/main.css?v=20261218-static-section-arrow">
+    <link rel="stylesheet" href="../static/css/pages/project.css?v=20261218-performance-pass">
+</head>
   <body>
     <div class="portfolio-frame">
       <aside class="portfolio-rail" aria-label="Portfolio sidebar">
         <div class="rail-top">
           <nav class="rail-header" aria-label="Site utilities">
-            <a class="rail-brand" href="../index.html" aria-label="Yuhui Qi home"><img class="rail-brand-image" src="../static/picture/home/brand/yuhuiqi-logo.svg" alt=""></a>
+            <a class="rail-brand" href="../index.html" aria-label="Yuhui Qi home"><img class="rail-brand-image" src="../static/picture/home/brand/yuhuiqi-logo.svg" alt="" loading="eager" decoding="async"></a>
             <a class="connect-pill" href="mailto:yuhui.qi@outlook.com"><span class="status-dot" aria-hidden="true"></span>Available</a>
           </nav>
           <nav class="rail-navigation" aria-label="Primary navigation">
@@ -48,77 +39,71 @@
         <div class="portfolio-content-inner">
           <article class="project-page-article project-apple-standard" data-page-entry>
             <figure class="project-hero-frame" data-reveal>
-              <img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-cover.webp" alt="UIRCS operational risk system overview">
+              <img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-cover.webp" alt="UIRCS operational risk system overview" width="3840" height="2160" loading="eager" decoding="async" fetchpriority="high">
             </figure>
 
             <section class="project-overview">
               <div class="project-overview-lockup">
-                <p class="project-eyebrow">B2B PRODUCT DESIGN · 2025</p>
-                <h1 class="project-title">UIRCS</h1>
-                <div class="overview-copy">
-                  <div class="project-copy project-copy--intro">
-                    <p>UIRCS is an enterprise operational platform that coordinates infrastructure risk across municipal departments. It connects predictive signals, decision authority, and execution pathways into one shared operational lifecycle.</p>
-                  </div>
-                </div>
-              </div>
-              <dl class="project-panel project-facts project-auto-grid" aria-label="Project facts">
+
+                <h1 class="project-title">UIRCS</h1></div><div class="overview-copy">
+                  <div class="project-copy project-copy--intro"><p>UIRCS is an integrated risk-coordination system for urban infrastructure teams working across drainage, power, and transportation.</p><p>It connects signals, investigation, decision rights, intervention, and audit in one governed workflow, helping teams move from fragmented monitoring to coordinated action.</p></div></div><dl class="project-facts" aria-label="Project facts">
                 <div><dt>Role</dt><dd>Product &amp; Systems Designer</dd></div>
                 <div><dt>Scope</dt><dd>0→1 Enterprise System</dd></div>
-                <div><dt>Team</dt><dd>Product, engineering, operations, and municipal stakeholders</dd></div>
+                <div><dt>Team</dt><dd>Product, engineering, operations, and municipal stakeholders</dd></div><div><dt>Year</dt><dd>2025</dd></div>
               </dl>
             </section>
 
             <div class="project-sections">
               <section class="project-section" id="problem" data-case-section>
                 <header class="project-section-header" data-reveal>
-                  <p class="project-eyebrow">Problem</p>
+                  <p class="project-eyebrow"><span class="project-section-number">01</span><span class="project-section-number-divider"> / </span>Problem</p>
                   <h2>Risk was fragmented across departments.</h2>
                   <div class="project-lockup-copy project-copy">
                     <p>Drainage, power, and transportation teams each monitored their own signals, while decision authority sat across multiple layers of the organization. Teams could detect problems, but lacked a shared view of risk and a clear path to coordinate the next action.</p>
                   </div>
                 </header>
                 <div class="project-image-block" data-reveal>
-                  <figure class="project-media-frame project-media-frame--16-9 project-media-frame--full-bleed"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-overview.webp" alt="UIRCS coordinated infrastructure risk operating model"></figure>
+                  <figure class="project-media-frame project-media-frame--16-9 project-media-frame--full-bleed"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-overview.webp" alt="UIRCS coordinated infrastructure risk operating model" width="1672" height="941" loading="lazy" decoding="async"></figure>
                 </div>
               </section>
 
               <section class="project-section" id="context" data-case-section>
                 <header class="project-section-header" data-reveal>
-                  <p class="project-eyebrow">System Context</p>
+                  <p class="project-eyebrow"><span class="project-section-number">02</span><span class="project-section-number-divider"> / </span>System Context</p>
                   <h2>Risk signals were fragmented.</h2>
                   <div class="project-lockup-copy project-copy">
                     <p>Drainage, power, and transportation teams each maintained dedicated monitoring systems, while risk intelligence remained isolated across organizational boundaries. Decision authority was distributed across operational departments, a coordination layer, and executive leadership, so the challenge was aligning intelligence with the people authorized to act.</p>
                   </div>
                 </header>
                 <div class="project-media-stack" data-reveal>
-                  <figure class="project-media-frame project-media-frame--16-9 project-media-frame--padded"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-structural-fragmentation-diagram.webp" alt="UIRCS structural fragmentation diagram"></figure>
-                  <figure class="project-media-frame project-media-frame--16-9 project-media-frame--padded"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-stakeholder-power-map.webp" alt="UIRCS stakeholder authority and governance map"></figure>
+                  <figure class="project-media-frame project-media-frame--16-9 project-media-frame--padded"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-structural-fragmentation-diagram.webp" alt="UIRCS structural fragmentation diagram" width="2213" height="1436" loading="lazy" decoding="async"></figure>
+                  <figure class="project-media-frame project-media-frame--16-9 project-media-frame--padded"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-stakeholder-power-map.webp" alt="UIRCS stakeholder authority and governance map" width="2940" height="2060" loading="lazy" decoding="async"></figure>
                 </div>
               </section>
 
               <section class="project-section" id="operational-gap" data-case-section>
                 <header class="project-section-header" data-reveal>
-                  <p class="project-eyebrow">Operational Gap</p>
+                  <p class="project-eyebrow"><span class="project-section-number">03</span><span class="project-section-number-divider"> / </span>Operational Gap</p>
                   <h2>Signals stalled before action.</h2>
                   <div class="project-lockup-copy project-copy">
                     <p>Under high-risk conditions, detection, authorization, and execution operated as disconnected phases. Manual consolidation and sequential approvals introduced latency when infrastructure dependencies made speed and coordination most important.</p>
                   </div>
                 </header>
                 <div class="project-image-block" data-reveal>
-                  <figure class="project-media-frame project-media-frame--16-9 project-media-frame--padded"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-AS-IS-workflow.webp" alt="UIRCS existing fragmented operational workflow"></figure>
+                  <figure class="project-media-frame project-media-frame--16-9 project-media-frame--padded"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-AS-IS-workflow.webp" alt="UIRCS existing fragmented operational workflow" width="2120" height="2410" loading="lazy" decoding="async"></figure>
                 </div>
               </section>
 
               <section class="project-section" id="strategy" data-case-section>
                 <header class="project-section-header" data-reveal>
-                  <p class="project-eyebrow">System Strategy</p>
+                  <p class="project-eyebrow"><span class="project-section-number">04</span><span class="project-section-number-divider"> / </span>System Strategy</p>
                   <h2>Unify the risk lifecycle.</h2>
                   <div class="project-lockup-copy project-copy">
                     <p>We shifted infrastructure management from isolated monitoring toward anticipatory coordination. UIRCS embeds predictive intelligence in a governed lifecycle connecting detection, investigation, authorization, intervention, and audit.</p>
                   </div>
                 </header>
                 <div class="project-image-block" data-reveal>
-                  <figure class="project-media-frame project-media-frame--16-9 project-media-frame--padded"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-structural-shift-diagram.webp" alt="UIRCS strategic shift from fragmented monitoring to coordinated action"></figure>
+                  <figure class="project-media-frame project-media-frame--16-9 project-media-frame--padded"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-structural-shift-diagram.webp" alt="UIRCS strategic shift from fragmented monitoring to coordinated action" width="4326" height="2346" loading="lazy" decoding="async"></figure>
                 </div>
                 <div class="project-principle-grid" data-reveal>
                   <article><p class="project-card-label">Strategy 01</p><h3 class="project-card-title">Make risk legible.</h3><p class="project-card-body">Show the signal, evidence, and downstream impact together.</p></article>
@@ -129,50 +114,50 @@
 
               <section class="project-section" id="architecture" data-case-section>
                 <header class="project-section-header" data-reveal>
-                  <p class="project-eyebrow">System Architecture</p>
+                  <p class="project-eyebrow"><span class="project-section-number">05</span><span class="project-section-number-divider"> / </span>System Architecture</p>
                   <h2>Model decisions before screens.</h2>
                   <div class="project-lockup-copy project-copy">
                     <p>I modeled the relationships between risk signals, cascade exposure, decision rights, and execution pathways before composing independent features. Four role-aligned layers—Command, Investigation, Operations, and Executive—support distinct responsibilities while preserving one source of operational truth.</p>
                   </div>
                 </header>
                 <div class="project-media-stack" data-reveal>
-                  <figure class="project-media-frame project-media-frame--16-9 project-media-frame--padded"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-integrated-system-model.webp" alt="UIRCS integrated system model"></figure>
-                  <figure class="project-media-frame project-media-frame--16-9 project-media-frame--padded"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-four-layer-architecture.webp" alt="UIRCS four role-aligned layers"></figure>
+                  <figure class="project-media-frame project-media-frame--16-9 project-media-frame--padded"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-integrated-system-model.webp" alt="UIRCS integrated system model" width="4132" height="1052" loading="lazy" decoding="async"></figure>
+                  <figure class="project-media-frame project-media-frame--16-9 project-media-frame--padded"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-four-layer-architecture.webp" alt="UIRCS four role-aligned layers" width="3812" height="2326" loading="lazy" decoding="async"></figure>
                 </div>
               </section>
 
               <section class="project-section" id="information-architecture" data-case-section>
                 <header class="project-section-header" data-reveal>
-                  <p class="project-eyebrow">Information Architecture</p>
+                  <p class="project-eyebrow"><span class="project-section-number">06</span><span class="project-section-number-divider"> / </span>Information Architecture</p>
                   <h2>Organize around decisions.</h2>
                   <div class="project-lockup-copy project-copy">
                     <p>Navigation follows the risk lifecycle rather than departmental ownership. Role-based access controls visibility, action privileges, and information density, so teams can coordinate through a shared model without losing responsibility boundaries.</p>
                   </div>
                 </header>
                 <div class="project-image-block" data-reveal>
-                  <figure class="project-media-frame project-media-frame--16-9 project-media-frame--padded"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-information-architecture.webp" alt="UIRCS information architecture"></figure>
+                  <figure class="project-media-frame project-media-frame--16-9 project-media-frame--padded"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-information-architecture.webp" alt="UIRCS information architecture" width="5630" height="1982" loading="lazy" decoding="async"></figure>
                 </div>
               </section>
 
               <section class="project-section" id="interface-design" data-case-section>
                 <header class="project-section-header" data-reveal>
-                  <p class="project-eyebrow">Interface Design</p>
+                  <p class="project-eyebrow"><span class="project-section-number">07</span><span class="project-section-number-divider"> / </span>Interface Design</p>
                   <h2>Design for each role.</h2>
                   <div class="project-lockup-copy project-copy">
                     <p>Each workspace is calibrated to a different decision context: maintaining situational awareness, investigating evidence, coordinating interventions, or reviewing strategic exposure. Together, the interfaces turn system architecture into actionable work.</p>
                   </div>
                 </header>
                 <div class="project-media-stack" data-reveal>
-                  <figure class="project-media-frame"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-UI-overview-dashboard.webp" alt="UIRCS command overview dashboard"></figure>
-                  <figure class="project-media-frame"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-UI-incident-workspace.webp" alt="UIRCS incident workspace"></figure>
-                  <figure class="project-media-frame"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-UI-investigation-workspace.webp" alt="UIRCS investigation workspace"></figure>
-                  <figure class="project-media-frame"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-UI-operations-panel.webp" alt="UIRCS operations coordination panel"></figure>
+                  <figure class="project-media-frame"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-UI-overview-dashboard.webp" alt="UIRCS command overview dashboard" width="2880" height="2048" loading="lazy" decoding="async"></figure>
+                  <figure class="project-media-frame"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-UI-incident-workspace.webp" alt="UIRCS incident workspace" width="2880" height="2048" loading="lazy" decoding="async"></figure>
+                  <figure class="project-media-frame"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-UI-investigation-workspace.webp" alt="UIRCS investigation workspace" width="2880" height="2048" loading="lazy" decoding="async"></figure>
+                  <figure class="project-media-frame"><img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-UI-operations-panel.webp" alt="UIRCS operations coordination panel" width="2880" height="2048" loading="lazy" decoding="async"></figure>
                 </div>
               </section>
 
               <section class="project-section" id="impact" data-case-section>
                 <header class="project-section-header" data-reveal>
-                  <p class="project-eyebrow">Impact</p>
+                  <p class="project-eyebrow"><span class="project-section-number">08</span><span class="project-section-number-divider"> / </span>Impact</p>
                   <h2>Progress showed up in coordination.</h2>
                   <div class="project-lockup-copy project-copy">
                     <p>UIRCS addressed the original gap by giving teams a shared path from detection to action: signals could be connected across departments, ownership could be assigned earlier, and response work could move forward without repeated manual handoffs.</p>
@@ -188,7 +173,7 @@
 
               <section class="project-section" id="reflection" data-case-section>
                 <header class="project-section-header" data-reveal>
-                  <p class="project-eyebrow">Reflection</p>
+                  <p class="project-eyebrow"><span class="project-section-number">09</span><span class="project-section-number-divider"> / </span>Reflection</p>
                   <h2>Beyond the product.</h2>
                   <div class="project-lockup-copy project-copy">
                     <p>UIRCS reinforced that enterprise design starts with the operating model: clarify who owns a decision, what evidence supports it, and how automation remains accountable.</p>
@@ -196,7 +181,7 @@
                 </header>
                 <div class="project-image-block project-section-intro-gap" data-reveal>
                   <figure class="project-media-frame project-media-frame--16-9 project-media-frame--full-bleed">
-                    <img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-reflection.webp" alt="UIRCS reflection: model the work before the interface, design the handoff, and make intelligence answerable">
+                    <img class="project-media" src="../static/picture/works/product-design-b2b/uircs/UIRCS-reflection.webp" alt="UIRCS reflection: model the work before the interface, design the handoff, and make intelligence answerable" width="2560" height="1440" loading="lazy" decoding="async">
                   </figure>
                 </div>
               </section>
@@ -217,7 +202,7 @@
     </div>
     <div data-state="default" data-visible="false" class="custom-cursor-ring" aria-hidden="true"><svg class="custom-cursor-eye" viewBox="0 0 32 24" width="30" height="22" aria-hidden="true"><path fill="currentColor" d="M2 12 C 5 3, 11 1, 16 1 C 21 1, 27 3, 30 12 C 27 21, 21 23, 16 23, 11 23, 5 21, 2 12 Z"></path><circle cx="16" cy="12" r="4.5" fill="#ffffff"></circle></svg></div>
     <div data-state="default" data-visible="false" class="custom-cursor-dot" aria-hidden="true"></div>
-    <script src="../static/js/main.js?v=20261217-underline-replay" defer></script>
-    <script src="../static/js/pages/project.js" defer></script>
+    <script src="../static/js/main.js?v=20261218-project-script-chain" defer></script>
+    <script src="../static/js/pages/project.js?v=20261218-carousel-init" defer></script>
   </body>
 </html>
