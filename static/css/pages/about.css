@@ -280,6 +280,17 @@ body.about-page { overflow-x: clip; }
   text-align: center;
 }
 
+.about-time {
+  display: flex;
+  justify-content: center;
+  gap: 0.4em;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.about-time-day { font-weight: 600; }
+
 .about-section:first-of-type .about-title { margin-top: 0; }
 
 .about-copy {
@@ -495,12 +506,12 @@ body.about-page { overflow-x: clip; }
 .about-animation-icons {
   position: absolute;
   z-index: 3;
-  top: 62.5px;
+  top: 66.5px;
   left: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 14px;
   transform: translateX(-50%);
   pointer-events: none;
 }
@@ -517,6 +528,7 @@ body.about-page { overflow-x: clip; }
   box-shadow: 0 3px 5px #0000000d, inset 0 3px 6px #ffffff38;
   -webkit-backdrop-filter: blur(7px) saturate(145%);
   backdrop-filter: blur(7px) saturate(145%);
+  transform: rotate(var(--about-icon-rotation, 0deg));
 }
 
 .about-animation-icon img {
@@ -526,8 +538,8 @@ body.about-page { overflow-x: clip; }
 }
 
 @keyframes about-icon-wave {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-5px) scale(1.03); }
+  0%, 100% { transform: translateY(0) rotate(var(--about-icon-rotation, 0deg)) scale(1); }
+  50% { transform: translateY(-5px) rotate(var(--about-icon-rotation, 0deg)) scale(1.03); }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -544,10 +556,9 @@ body.about-page { overflow-x: clip; }
   }
 }
 
-.about-animation-icon:nth-child(1) { --about-icon-delay: 0ms; }
-.about-animation-icon:nth-child(2) { --about-icon-delay: 110ms; }
-.about-animation-icon:nth-child(3) { --about-icon-delay: 220ms; }
-.about-animation-icon:nth-child(4) { --about-icon-delay: 330ms; }
+.about-animation-icon:nth-child(1) { --about-icon-delay: 0ms; --about-icon-rotation: 0deg; }
+.about-animation-icon:nth-child(2) { --about-icon-delay: 110ms; --about-icon-rotation: 0deg; }
+.about-animation-icon:nth-child(3) { --about-icon-delay: 220ms; --about-icon-rotation: 0deg; }
 
 .about-stack-caption { display: block; padding: 11px 14px 14px; }
 .about-stack-caption strong,
