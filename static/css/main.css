@@ -969,12 +969,12 @@ input, textarea, [contenteditable="true"] { cursor: text !important; }
     padding: 2rem 1.75rem;
   }
 
-  /* On iPad Safari, the visual viewport grows when browser chrome collapses.
-     Let the rail grow with it so its bottom stays aligned with the screen. */
-  @supports (height: 100dvh) {
+  /* Use Safari's fully expanded viewport so the rail has its final height
+     from the start, instead of elastically resizing as browser chrome moves. */
+  @supports (height: 100lvh) {
     .portfolio-rail {
-      height: calc(100dvh - 1.5rem);
-      min-height: calc(100dvh - 1.5rem);
+      height: calc(100lvh - 1.5rem);
+      min-height: calc(100lvh - 1.5rem);
     }
   }
 
