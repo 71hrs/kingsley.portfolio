@@ -603,8 +603,8 @@ body.about-page { overflow-x: clip; }
   position: absolute;
   top: 25px;
   right: 24px;
-  width: 44px;
-  height: 44px;
+  width: 34px;
+  height: 34px;
 }
 
 .about-panel-close {
@@ -612,8 +612,8 @@ body.about-page { overflow-x: clip; }
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  width: 44px;
-  height: 44px;
+  width: 34px;
+  height: 34px;
   place-items: center;
   padding: 0;
   border: 1px solid rgba(0, 0, 0, .055);
@@ -664,7 +664,7 @@ body.about-page { overflow-x: clip; }
   width: 5.8px;
   height: 1.9px;
   border-radius: 0 .95px .95px 0;
-  opacity: .46;
+  opacity: .72;
   -webkit-backdrop-filter: blur(4px) grayscale() contrast(100) invert();
   backdrop-filter: blur(4px) grayscale() contrast(100) invert();
   transform: translate(-50%,-50%) rotate(-45deg) translate(3.85px);
