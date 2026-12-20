@@ -1791,6 +1791,26 @@ html[data-project-theme="wave"] { --project-section-number-color: #4386b7; }
   margin-top: var(--project-module-space);
 }
 
+/* A reusable stack variant uses one layout gap for every sibling module.
+ * This keeps responsive components such as carousels from injecting their
+ * own larger top margin into the section rhythm. */
+.project-section-components--feature-stack {
+  display: grid;
+  gap: var(--project-section-intro-space);
+}
+
+.project-section-components--feature-stack > * {
+  margin: 0;
+}
+
+.project-section-components--feature-stack > .project-carousel {
+  margin-top: 0;
+}
+
+.project-section-components--feature-stack > .project-type-body {
+  margin-top: 0;
+}
+
 /* Organisms Utopia's split sections keep the shared component rhythm while
  * preventing legacy art-step wrappers from adding a second section gap. */
 .project-section-components .project-media-stack[class*="project-media-stack--organisms-"] {

@@ -1,29 +1,23 @@
 .overview-main { width: 100%; }
 
-/* The shared shell caps inner content for long-form pages. The homepage stage
-   needs the full column so its introduction and card artwork anchor to the
-   same left and right edges as the desktop reference. */
+/* The homepage fills the space beside the rail or below the mobile header. */
+.portfolio-home .portfolio-content { padding-bottom: 0; }
 .portfolio-home .portfolio-content-inner { max-width: none; }
 
 .overview-section {
-  position: relative;
-  min-height: calc(var(--portfolio-viewport-height) - 3rem);
-  display: block;
-  padding: clamp(1rem, 2vh, 2rem) 0 2rem;
+  display: grid;
+  min-height: calc(var(--portfolio-viewport-height) - var(--portfolio-content-top-padding));
+  padding-block: clamp(1rem, 2vh, 2rem) clamp(1rem, 3vh, 3rem);
 }
 
 .overview-inner {
-  position: relative;
-  width: 100%;
-  min-height: calc(var(--portfolio-viewport-height) - 7rem);
+  display: grid;
+  grid-template-rows: auto minmax(18rem, 1fr);
+  gap: clamp(1rem, 3vh, 3rem);
+  min-width: 0;
 }
 
 .overview-introduction {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  max-width: 100%;
   margin: 0;
   text-align: left;
 }
@@ -55,130 +49,39 @@
   .overview-introduction h1 span + span::before { content: " "; }
 }
 
-/* Five individually colored, patterned cards form the homepage illustration. */
-.overview-card-deck {
-  container-type: inline-size;
-  position: absolute;
-  right: clamp(0rem, 2vw, 2rem);
-  bottom: clamp(0rem, 3vh, 2rem);
-  width: min(80%, 62rem);
-  aspect-ratio: 2.4;
+/* Fit the full paper travel and carriage in the space left by the headline. */
+.overview-typewriter {
   margin: 0;
-  padding: 0;
-  list-style: none;
+  container-type: size;
+  display: grid;
+  place-items: end;
 }
 
-.overview-card {
-  position: absolute;
-  top: 6%;
-  width: 25%;
-  height: 86%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 1.45cqw;
-  overflow: hidden;
-  border-radius: 1.6cqw;
-  transform: rotate(var(--tilt));
-  transform-origin: center;
-  transition: transform 240ms ease, box-shadow 240ms ease;
-  box-shadow: 0 0.3cqw 0.7cqw rgba(0, 0, 0, 0.08);
-}
-
-.overview-card-art {
+.overview-typewriter model-viewer {
   display: block;
-  width: 100%;
-  height: 44%;
+  width: min(100%, 75cqh, 68rem);
+  max-width: max(80%, 35rem);
+  height: auto;
+  aspect-ratio: 3 / 4;
+  background: transparent;
+  --poster-color: transparent;
 }
 
-.overview-card-art svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
+.overview-typewriter model-viewer::part(default-progress-bar) { display: none; }
 
-.overview-card-title {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 2.65cqw;
-  font-weight: 400;
-  line-height: 1.02;
-  overflow-wrap: normal;
-}
-
-.overview-card--strategy {
-  left: 3%;
-  z-index: 1;
-  --tilt: -8deg;
-  background: #e83e08;
-  color: #fff1ce;
-}
-
-.overview-card--systems-thinking {
-  left: 21%;
-  top: 12%;
-  z-index: 2;
-  --tilt: 4deg;
-  background: #eee1cc;
-  color: #33291c;
-}
-
-.overview-card--ai {
-  left: 39%;
-  top: 3%;
-  z-index: 3;
-  --tilt: -2deg;
-  background: #008bd0;
-  color: #e0f7ff;
-}
-
-.overview-card--interaction {
-  left: 56%;
-  top: 13%;
-  z-index: 4;
-  --tilt: 1deg;
-  background: #39ed84;
-  color: #13291a;
-}
-
-.overview-card--design-systems {
-  left: 73%;
-  top: 7%;
-  z-index: 5;
-  --tilt: 5deg;
-  background: #22201f;
-  color: #f5ebdc;
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .overview-card:hover {
-    z-index: 6;
-    transform: translateY(-4%) rotate(var(--tilt));
-    box-shadow: 0 1cqw 2cqw rgba(0, 0, 0, 0.14);
+/* Let the transparent sides extend into the gutters on narrow screens. */
+@media (max-width: 62.99rem) and (min-height: 32.01rem) {
+  .overview-typewriter {
+    margin-inline: calc(-1 * var(--portfolio-content-gutter));
   }
 }
 
-@media (max-width: 62.99rem) {
-  .overview-section {
-    min-height: calc(var(--portfolio-viewport-height) - 7rem);
-    padding: 2rem 0 4rem;
+/* On short landscape screens keep the whole print cycle beside the title. */
+@media (max-height: 32rem) and (orientation: landscape) {
+  .overview-inner {
+    grid-template-columns: minmax(0, 1fr) 46%;
+    grid-template-rows: minmax(0, 1fr);
   }
 
-  .overview-inner { min-height: 0; }
-  .overview-introduction {
-    position: static;
-    max-width: none;
-  }
-  .overview-card-deck {
-    position: relative;
-    top: auto;
-    left: auto;
-    right: auto;
-    bottom: auto;
-    width: 100%;
-    margin: 3.5rem auto 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .overview-card { transition: none; }
+  .overview-introduction h1 { font-size: clamp(1.25rem, 3vw, 1.75rem); }
 }
