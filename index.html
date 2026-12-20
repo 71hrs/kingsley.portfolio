@@ -48,9 +48,9 @@
                 </header>
                 <figure class="overview-typewriter">
                   <model-viewer
-                    src="static/model/typewriter.glb?v=mechanism-20261220-2"
+                    src="static/model/typewriter.glb?v=hinged-mechanism-20261220-no-vii-loop"
                     alt="A vintage sage green typewriter printing a personal archive card"
-                    autoplay loop shadow-intensity="0"
+                    title="Replay printing" tabindex="0" shadow-intensity="0"
                     exposure="0.86" environment-image="neutral"
                     camera-target="-0.12m 1.6m -0.975m" camera-orbit="0deg 48deg 27m" field-of-view="9deg"
                     min-camera-orbit="0deg 48deg 27m" max-camera-orbit="0deg 48deg 27m"
@@ -65,6 +65,28 @@
     <div data-state="default" data-visible="false" class="custom-cursor-ring" aria-hidden="true"><svg class="custom-cursor-eye" viewBox="0 0 32 24" width="30" height="22" aria-hidden="true"><path fill="currentColor" d="M2 12 C 5 3, 11 1, 16 1 C 21 1, 27 3, 30 12 C 27 21, 21 23, 16 23 C 11 23, 5 21, 2 12 Z"></path><circle cx="16" cy="12" r="4.5" fill="#ffffff"></circle></svg></div>
     <div data-state="default" data-visible="false" class="custom-cursor-dot" aria-hidden="true"></div>
     <script src="static/js/main.js?v=20261218-project-script-chain" defer></script>
+    <script>
+      const typewriter = document.querySelector(".overview-typewriter model-viewer");
+      let printAgainTimer;
+      function printArchive() {
+        if (!typewriter.loaded) return;
+        clearTimeout(printAgainTimer);
+        typewriter.pause();
+        typewriter.currentTime = 0;
+        typewriter.play({ repetitions: 1 });
+      }
+      typewriter.addEventListener("load", printArchive);
+      typewriter.addEventListener("finished", () => {
+        printAgainTimer = setTimeout(printArchive, 1200);
+      });
+      typewriter.addEventListener("click", printArchive);
+      typewriter.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          printArchive();
+        }
+      });
+    </script>
     <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js"></script>
   </body>
 </html>
