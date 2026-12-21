@@ -1,0 +1,299 @@
+.portfolio-document:has(> .manifesto-page) { background: transparent; }
+body.manifesto-page {
+  --local-nav-text-color: rgba(255,255,255,.8);
+  --local-nav-active-color: #fff;
+  --local-nav-active-surface: rgba(255,255,255,.12);
+  background: linear-gradient(#39415d, #3b4664 48%, #3d4663);
+  color: white;
+}
+.manifesto-page .portfolio-rail {
+  overflow-y: auto;
+  scrollbar-width: none;
+  color: white;
+  background: rgba(28,36,59,.72);
+  border-color: rgba(255,255,255,.1);
+  box-shadow: 0 18px 60px rgba(9,14,29,.22);
+}
+.manifesto-page .rail-brand::after { color: white; -webkit-text-stroke-color: white; }
+.manifesto-page .connect-pill { color: rgba(255,255,255,.8); background: rgba(255,255,255,.1); }
+.manifesto-page .rail-copyright { color: rgba(255,255,255,.62); }
+.manifesto-page .rail-footer-divider { background: rgba(255,255,255,.28); }
+
+.manifesto-content {
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.manifesto-stage {
+  /* Above 1260px, give the book half the extra width. Leave headroom for the raised cover. */
+  --journal-width: min(100cqw, 630px + 50cqw, 138cqh);
+  --journal-group-lift: clamp(8px, 2.4cqh, 28px);
+  position: relative;
+  height: var(--portfolio-viewport-height);
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  user-select: none;
+}
+.manifesto-topbar, .manifesto-topbar-group, .manifesto-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.manifesto-topbar {
+  display: none;
+  position: absolute;
+  z-index: 5;
+  inset: 16px 16px auto;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.manifesto-stage button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  background: none;
+  border: 0;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.manifesto-stage .manifesto-round, .manifesto-stage .manifesto-action {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #ffffff24;
+  transition: background .16s ease, transform .16s ease;
+}
+.manifesto-stage svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.manifesto-round[aria-pressed=true] { border-color: white; }
+.manifesto-round[aria-expanded=true], .manifesto-round:hover { background: #ffffff26; }
+.manifesto-heading {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  top: 10%;
+  text-align: center;
+  pointer-events: none;
+}
+.manifesto-heading h1 { margin: 0; color: white; font-size: 28px; font-weight: 600; line-height: 1.35; }
+.manifesto-heading p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  color: #fffd;
+  font-size: 12px;
+  line-height: 1;
+}
+.manifesto-heading svg { width: 16px; height: 16px; }
+
+.manifesto-book-scene {
+  position: relative;
+  width: var(--journal-width);
+  aspect-ratio: 1024 / 440;
+  touch-action: none;
+  cursor: grab;
+  -webkit-touch-callout: none;
+  transform: translateY(calc(-1 * var(--journal-group-lift)));
+}
+.manifesto-book-scene:active { cursor: grabbing; }
+.manifesto-book {
+  position: absolute;
+  width: 1024px;
+  height: 440px;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(var(--book-scale, .6)) translateY(var(--rise, 0px));
+}
+.book-cover, .book-fore-edge, .book-paper-edge, .book-shadow, .book-face {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+.book-shadow {
+  width: 224px;
+  height: 144px;
+  background: radial-gradient(ellipse closest-side, #10183230, #1018321c 50%, transparent);
+  filter: blur(16px);
+  translate: 0 -50%;
+  z-index: -1;
+}
+.book-paper-edge {
+  z-index: 26;
+  width: 4px;
+  height: 398px;
+  margin-left: -2px;
+  border-radius: 50% / 8px;
+  background: linear-gradient(to right, #cec2b8, #fffdf6 40%, #faf6ef 68%, #b6aba4);
+  box-shadow: 1px 0 3px #28180545;
+}
+.book-fore-edge {
+  overflow: hidden;
+  border-radius: 4px var(--edge-radius) var(--edge-radius) 4px / 12px 5% 5% 12px;
+  background: linear-gradient(90deg, #666561, #969490 22%, #a19f9a 90%, #646360);
+}
+.book-fore-edge::before {
+  content: "";
+  position: absolute;
+  inset: 3px var(--edge-inset) 3px var(--edge-start);
+  border-radius: 2px var(--edge-radius) var(--edge-radius) 2px / 9px 5% 5% 9px;
+  background: linear-gradient(90deg, #dedcd8, #faf9f7 25%, #eeede9);
+  opacity: var(--edge-light);
+}
+.book-cover {
+  overflow: hidden;
+  margin: -167px 0 0 -112px;
+  width: 224px;
+  height: 334px;
+  border-radius: 2px 17px 17px 2px;
+  background: linear-gradient(100deg, #3c3b39, #363634);
+  box-shadow: inset 0 1px #fff2, inset 0 -1px #0002;
+  transform-origin: left center;
+}
+.book-leaf-edge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 26;
+  border-radius: 50% / 14px;
+  background: linear-gradient(90deg, #bcb7af, #fffefa 35%, #fbf8f1 75%, #cdcac3);
+}
+.book-leaf-edge.is-board {
+  z-index: 27;
+  background: linear-gradient(90deg, #686867, #bdbbb7 55%, #72716e);
+}
+.book-cover::before {
+  position: relative;
+  z-index: 1;
+  content: "";
+  display: block;
+  width: 12%;
+  height: 100%;
+  background: linear-gradient(90deg, #777 0%, #aaa9a3 12%, #878682 16%, #aaa9a3 21%, #8e8d88 29%, #a3a29e 34%, #94938e);
+}
+.book-face {
+  width: 236px;
+  height: 398px;
+  margin-top: -199px;
+  transform-origin: left center;
+  border-radius: 0 17px 17px 0;
+  background: #f3f2ef linear-gradient(135deg, #ecebe8, #f6f5f3) right center / 200% 100%;
+  box-shadow: inset -1.4px 0 #ffffffa6, 2px 1px 2px #17131c22;
+}
+.book-face.is-left {
+  margin-left: -236px;
+  transform-origin: right center;
+  border-radius: 17px 0 0 17px;
+  background-position: left center;
+  box-shadow: inset 1.4px 0 #ffffff96, -2px 1px 2px #17131c22;
+}
+.book-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, #17121540, #211b279c);
+  opacity: var(--shade, 0);
+  border-radius: inherit;
+}
+.book-face.is-blank::after {
+  background: linear-gradient(to right, #25232891, #29272b9e);
+}
+.book-face.is-left::after { transform: scaleX(-1); border-radius: 0 17px 17px 0; }
+.manifesto-actions {
+  position: absolute;
+  top: calc(50% - var(--journal-group-lift) + var(--journal-width) * 203 / 1024 + clamp(38px, 6.8cqh, 66px));
+  margin-top: min(16px, 3cqh);
+  transform: translateY(-50%);
+  z-index: 2;
+}
+.manifesto-stage .manifesto-action {
+  color: #222;
+  background: white;
+  box-shadow: 0 3px 10px #10183116;
+}
+.manifesto-action:hover { transform: scale(1.055); }
+.manifesto-action:active { transform: scale(.97); }
+.manifesto-action[data-more], .manifesto-action[data-share] { display: none; }
+.manifesto-status {
+  position: absolute;
+  bottom: 1.5%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 13px;
+  color: white;
+}
+.manifesto-stage [hidden] { display: none; }
+.manifesto-options, .manifesto-overview {
+  position: absolute;
+  z-index: 4;
+  border: 1px solid #ffffff26;
+  border-radius: 20px;
+  background: #1d253ee8;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 12px 30px #11162733;
+}
+.manifesto-options { top: 62px; right: 16px; padding: 8px; }
+.manifesto-options.from-bottom { inset: auto auto calc(50% - var(--journal-width) * 203 / 1024) auto; }
+.manifesto-options button { padding: 10px 24px; width: 100%; border-radius: 12px; font-size: 14px; }
+.manifesto-options button:hover { background: #fff2; }
+.manifesto-overview { inset: 68px 16px 16px; overflow-y: auto; padding: 20px; touch-action: pan-y; }
+.manifesto-overview input {
+  display: block;
+  margin: 0 auto 20px;
+  width: min(100%, 310px);
+  padding: 10px 14px;
+  background: #fff1;
+  border-radius: 24px;
+  border: 1px solid #fff3;
+  color: white;
+}
+.manifesto-overview input::placeholder { color: #fff9; }
+.manifesto-thumbnails {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(min(38%,160px),1fr));
+  gap: 16px;
+}
+.manifesto-thumbnails button { font-size: 13px; gap: 8px; }
+.manifesto-thumbnails button::before {
+  content: "";
+  width: 100%;
+  aspect-ratio: 472 / 398;
+  background: #f4f3f0 var(--art, none) center / cover;
+  border-radius: 8px;
+}
+.manifesto-thumbnails [aria-current]::before { outline: 2px solid white; outline-offset: 3px; }
+.manifesto-stage :focus-visible { outline: 2px solid white; outline-offset: 3px; }
+@media (max-width: 47.99rem) {
+  .manifesto-content { padding-top: 72px; }
+  .manifesto-stage { height: calc(var(--portfolio-viewport-height) - 72px); }
+  .manifesto-heading { top: 15%; }
+}
+@container (height < 620px) {
+  .manifesto-heading { top: 10px; }
+  .manifesto-heading h1 { font-size: 22px; }
+  .manifesto-heading p { margin-top: 3px; }
+  .manifesto-book-scene { width: min(100%, 123cqh); }
+  .manifesto-actions { top: 86%; }
+}
+@container (height < 360px) {
+  .manifesto-heading p { display: none; }
+  .manifesto-book-scene { width: min(100%, 110cqh); }
+  .manifesto-actions { top: 88%; }
+}
+
+
+

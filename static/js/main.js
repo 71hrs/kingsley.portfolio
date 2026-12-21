@@ -47,6 +47,7 @@
     if (/\/art-practice(?:\.html)?$/.test(pathname)) return "art-practice";
     if (/\/experimental-design(?:\.html)?$/.test(pathname)) return "art-practice";
     if (/\/about(?:\.html)?$/.test(pathname)) return "about";
+    if (/\/manifesto(?:\.html)?$/.test(pathname)) return "manifesto";
     if (/\/work\/[^/]+\.html$/.test(pathname)) return "project";
     return null;
   }
@@ -112,7 +113,7 @@
     if (window.__portfolioShellNavigation || window.location.protocol === "file:") return;
 
     var activeRequest = null;
-    var shellPages = ["index", "works", "digital-design", "industrial-design", "art-practice", "about"];
+    var shellPages = ["index", "works", "digital-design", "industrial-design", "art-practice", "about", "manifesto"];
 
     function isShellPage(url) {
       return shellPages.indexOf(pageKeyFromUrl(url)) !== -1;
@@ -200,6 +201,13 @@
         document.body.className = nextDocument.body.className || "";
         document.title = nextDocument.title || SHARED_TAB_TITLE;
         currentContent.replaceWith(document.importNode(nextContent, true));
+        if (pageKeyFromUrl(target.href) === "manifesto") {
+          var journalScene = document.querySelector(".manifesto-book-scene");
+          var journalBook = document.querySelector(".manifesto-book");
+          if (journalScene && journalBook) {
+            journalBook.style.setProperty("--book-scale", journalScene.getBoundingClientRect().width / 1024);
+          }
+        }
         document.documentElement.dataset.pageEntry = "ready";
         document.documentElement.dataset.fonts = "ready";
         if (window.__portfolioRailSelection) window.__portfolioRailSelection.syncForUrl(target.href, false);
@@ -622,6 +630,7 @@
       { key: "art-practice", label: "Art Practice", href: prefix + "art-practice.html#all-works" }
     ];
     var about = { key: "about", label: "About", href: prefix + "about.html" };
+    var manifesto = { key: "manifesto", label: "Playground", href: prefix + "manifesto.html" };
 
     nav.innerHTML = '<li>' + linkMarkup(overview, "primary") + '</li>'
       + '<li class="rail-nav-group">'
@@ -630,6 +639,7 @@
       + '<ul class="rail-subnav" id="rail-works-subnav">'
       + categories.map(function (item) { return '<li>' + linkMarkup(item, "secondary", "rail-subnav-link") + '</li>'; }).join("")
       + '</ul></li>'
+      + '<li>' + linkMarkup(manifesto, "primary") + '</li>'
       + '<li>' + linkMarkup(about, "primary") + '</li>';
   }
 
